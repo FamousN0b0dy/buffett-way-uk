@@ -163,14 +163,15 @@
       cash: 1500, debt: 0,
       accounts: { isa: {}, sipp: {}, gia: {} },
       plan: {
-        saveRate: 0.1, pensionExtra: 0, emergencyMonths: 3, payDebtFirst: true,
+        saveRate: 0.05, pensionExtra: 0, emergencyMonths: 3, payDebtFirst: true,
         mix: { tracker: 100, active: 0, bonds: 0, cash: 0 },
         pensionMix: { tracker: 100, active: 0, bonds: 0, cash: 0 },
         retireSpendRatio: 1
       },
       drift: { tracker: 1, active: 1, hot: 1 },
+      twin: 0, contributed: 0,
       adviceFee: 0,
-      isaUsed: 0, retireSpend: 0,
+      isaUsed: 0, retireSpend: 0, retireAge: 67,
       flags: {}, seen: {},
       stats: { feesPaid: 0, taxPaid: 0, panicSells: 0, heldCrashes: 0, boughtDips: 0, hype: 0, highFee: 0, scammed: 0, wise: 0, given: 0, cardInterest: 0, quizRight: 0, quizTotal: 0 },
       lessons: [],
@@ -221,6 +222,11 @@
   function netWorth(s, mi) {
     return s.cash - s.debt + wrapperValue(s, 'isa', mi) + wrapperValue(s, 'sipp', mi) + wrapperValue(s, 'gia', mi);
   }
+  function invested(s) { return wrapperValue(s, 'isa') + wrapperValue(s, 'gia') + wrapperValue(s, 'sipp'); }
+  function versusIndex(s) {
+    const mine = invested(s), twin = s.twin;
+    return { mine, twin, diff: mine - twin, ratio: twin > 0 ? mine / twin - 1 : 0, contributed: s.contributed };
+  }
   function investable(s) { return wrapperValue(s, 'isa') + wrapperValue(s, 'gia'); }
 
   function addLog(s, text, kind) {
@@ -263,6 +269,21 @@
     const total = Object.values(mix).reduce((a, b) => a + b, 0) || 1;
     for (const k in mix) if (mix[k] > 0) buy(s, w, k, amount * mix[k] / total);
   }
+  // External money in and out of investments. The "index twin" gets exactly
+  // the same flows but sits 100% in the tracker, so players can compare.
+  function contribute(s, w, amount, mix) {
+    if (amount <= 0) return;
+    addToWrapper(s, w, amount, mix);
+    s.twin += amount; s.contributed += amount;
+  }
+  function withdraw(s, w, need) {
+    const got = raiseFromWrapper(s, w, need);
+    twinOut(s, got);
+    return got;
+  }
+  function twinOut(s, amount) {
+    s.twin = Math.max(0, s.twin - amount); s.contributed -= amount;
+  }
   // Sell from a wrapper, cash first, then non-stock funds pro rata, then stocks.
   function raiseFromWrapper(s, w, need) {
     let got = 0;
@@ -280,8 +301,8 @@
     let text = `${label}: ${money(amount)}.`;
     if (s.cash >= amount) { s.cash -= amount; return text + ' Paid from your savings.'; }
     let need = amount - s.cash; s.cash = 0;
-    const fromGia = raiseFromWrapper(s, 'gia', need); need -= fromGia;
-    const fromIsa = need > 0 ? raiseFromWrapper(s, 'isa', need) : 0; need -= fromIsa;
+    const fromGia = withdraw(s, 'gia', need); need -= fromGia;
+    const fromIsa = need > 0 ? withdraw(s, 'isa', need) : 0; need -= fromIsa;
     if (fromGia + fromIsa > 0) text += ` You had to sell ${money(fromGia + fromIsa)} of investments to cover it.`;
     if (need > 0) {
       s.debt += need;
@@ -299,8 +320,8 @@
     const room = Math.max(0, UK.isaAllowance - s.isaUsed);
     const toIsa = Math.min(room, amount);
     s.isaUsed += toIsa;
-    addToWrapper(s, 'isa', toIsa);
-    addToWrapper(s, 'gia', amount - toIsa);
+    contribute(s, 'isa', toIsa);
+    contribute(s, 'gia', amount - toIsa);
     return amount;
   }
 
@@ -440,7 +461,7 @@
     s.isaUsed = s.isaPrefill || 0; s.isaPrefill = 0;
 
     // 1. Pension contributions go straight into the SIPP.
-    if (slip.pension + slip.employer > 0) addToWrapper(s, 'sipp', slip.pension + slip.employer, s.plan.pensionMix);
+    if (slip.pension + slip.employer > 0) contribute(s, 'sipp', slip.pension + slip.employer, s.plan.pensionMix);
     s.stats.taxPaid += slip.tax + slip.ni;
 
     // 2. Spending and saving.
@@ -481,8 +502,8 @@
       if (s.cash < target) { const top = Math.min(left, target - s.cash); s.cash += top; left -= top; rep.toCash = top; }
       const room = Math.max(0, UK.isaAllowance - s.isaUsed);
       const toIsa = Math.min(room, left); s.isaUsed += toIsa; left -= toIsa;
-      addToWrapper(s, 'isa', toIsa); rep.toIsa = toIsa;
-      if (left > 0) { addToWrapper(s, 'gia', left); rep.toGia = left; }
+      contribute(s, 'isa', toIsa); rep.toIsa = toIsa;
+      if (left > 0) { contribute(s, 'gia', left); rep.toGia = left; }
     }
     // Any cash above twice the target is swept into investments if the plan says so.
     if (!s.retired && s.plan.sweepCash !== false) {
@@ -526,6 +547,7 @@
         }
       }
       s.cash *= Math.pow(1 + realCash, 1 / 12);
+      s.twin *= mktStep * (1 - ASSETS.tracker.fee / 12);
       const nw = netWorth(s);
       peak = Math.max(peak, nw);
       worstDrop = Math.min(worstDrop, nw / peak - 1);
@@ -599,7 +621,7 @@
     // Take what we need: cash above the buffer, then GIA, then pension, then ISA.
     const fromCash = Math.min(need, Math.max(0, s.cash - emergencyTarget(s)));
     s.cash -= fromCash; need -= fromCash;
-    if (need > 0) need -= raiseFromWrapper(s, 'gia', need);
+    if (need > 0) need -= withdraw(s, 'gia', need);
     if (need > 0 && s.age >= UK.pensionAccessAge) {
       // Pension: 25% tax-free, the rest taxed as income on top of the State Pension.
       const sippVal = wrapperValue(s, 'sipp');
@@ -608,12 +630,12 @@
         gross = Math.min(gross, sippVal);
         const taxable = gross * 0.75;
         const tax = incomeTax(slip.gross + taxable) - incomeTax(slip.gross);
-        raiseFromWrapper(s, 'sipp', gross);
+        withdraw(s, 'sipp', gross);
         s.stats.taxPaid += tax;
         need -= gross - tax;
       }
     }
-    if (need > 0) need -= raiseFromWrapper(s, 'isa', need);
+    if (need > 0) need -= withdraw(s, 'isa', need);
     return Math.max(0, need);
   }
 
@@ -625,7 +647,7 @@
   }
 
   function recordMonth(s) {
-    s.history.push({ m: s.mi, nw: Math.round(netWorth(s)), mkt: SERIES.tr[s.mi] });
+    s.history.push({ m: s.mi, nw: Math.round(netWorth(s)), inv: Math.round(invested(s)), twin: Math.round(s.twin) });
   }
 
   const MILESTONES = [
@@ -658,7 +680,7 @@
     const ch = chapterFor(s.year);
     if (!s.seen['ch' + ch.id]) { s.seen['ch' + ch.id] = true; s.queue.push({ id: 'chapter', ch: ch.id }); }
     if (s.year === START_YEAR) { s.queue.push({ id: 'tutorial' }); s.queue.push({ id: 'path' }); }
-    for (const h of C.HISTORY) if (h.year === s.year && !s.seen['h' + h.year + h.title]) {
+    for (const h of C.HISTORY) if ((h.when === 'start' ? h.year === s.year : h.year === s.year - 1) && !s.seen['h' + h.year + h.title]) {
       s.seen['h' + h.year + h.title] = true;
       s.queue.push({ id: 'history', year: h.year, title: h.title });
     }
@@ -666,7 +688,6 @@
       s.seen['c' + lessonYear.key] = true;
       s.queue.push({ id: 'course', key: lessonYear.key });
     }
-    if (s.year === 1949 + 18 && !s.flags.retireAsked) { /* placeholder: retire age chosen at 57 */ }
     if (s.age === 57 && !s.flags.retireAsked) s.queue.push({ id: 'retireAge' });
     if (s.age === 60 && !s.flags.glideAsked) s.queue.push({ id: 'glide' });
     if (s.age === 76 && !s.flags.pledgeAsked) s.queue.push({ id: 'pledge' });
@@ -824,7 +845,24 @@
   const api = {
     UK, ASSETS, money, pct, rand, randn, spend, receive, learn, addLog, buy, sell, rebalance, panicSell,
     investCash, wrapperValue, equityValue, netWorth, investable, payslip, emergencyTarget, marketStats,
-    addToWrapper, raiseFromWrapper, settleCgt, retire,
+    addToWrapper, raiseFromWrapper, settleCgt, retire, contribute, withdraw, invested, versusIndex,
+    real(s, x) { return x; }, // money is already in today's pounds
+    moveToHot(s, frac) {
+      const amount = wrapperValue(s, 'isa') * frac;
+      const got = raiseFromWrapper(s, 'isa', amount);
+      buy(s, 'isa', 'hot', got);
+    },
+    give(s, frac) {
+      const total = netWorth(s) * frac;
+      let need = total;
+      const fromCash = Math.min(need, Math.max(0, s.cash - emergencyTarget(s))); s.cash -= fromCash; need -= fromCash;
+      for (const w of ['gia', 'isa', 'sipp']) if (need > 0) need -= withdraw(s, w, need);
+      settleCgt(s);
+      const given = total - Math.max(0, need);
+      s.stats.given += given;
+      learn(s, 'giving');
+      return `You gave ${money(given)} to charity. Your money will do good long after you.`;
+    },
     moveWithinIsa(s, amount, multiple) {
       amount = Math.min(amount, wrapperValue(s, 'isa'));
       const got = raiseFromWrapper(s, 'isa', amount);
@@ -835,7 +873,7 @@
   const ENGINE = {
     UK, ASSETS, SERIES, START_YEAR, LAST_YEAR, BIRTH_YEAR, MILESTONES,
     newGame, playYear, currentEvent, choose, trade, rebalance, panicSell,
-    netWorth, wrapperValue, equityValue, holdingValue, payslip, emergencyTarget, marketStats, chapterFor,
+    netWorth, wrapperValue, equityValue, invested, versusIndex, holdingValue, payslip, emergencyTarget, marketStats, chapterFor,
     listedStocks, stockPrice, stockAlive, STOCK_INDEX, displayName, scorecard, serialise, restore,
     money, pct, monthIndex, months: M.months, api,
     hasStocks: () => !!(STOCKS && STOCKS.list && STOCKS.list.length)
