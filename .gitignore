@@ -1,0 +1,5 @@
+# Yahoo-derived prices: not committed while the repository is public.
+# Rebuild locally with: node tools/fetch-stocks.mjs
+data/stocks.js
+node_modules/
+.DS_Store

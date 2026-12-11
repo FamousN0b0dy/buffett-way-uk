@@ -1,0 +1,235 @@
+# TICKER|Game name|Sector|What the business does (no real names)
+KO|Fizzwell Beverages|Food and drink|The world's best-known fizzy drink, sold in almost every country. Bottlers pay it for the syrup and the brand.
+PEP|Crunchco Snacks & Soda|Food and drink|A big cola brand plus crisps, oat cereals and sports drinks.
+MO|Redleaf Tobacco|Food and drink|Sells cigarettes in America. Shrinking volumes, rising prices, huge dividends.
+PG|Homestead Household|Consumer goods|Nappies, razors, washing powder and toothpaste. Boring things people buy every week.
+CL|Brightsmile Brands|Consumer goods|Toothpaste and soap sold across the world.
+KMB|Softleaf Paper Co.|Consumer goods|Tissues, toilet roll and nappies.
+CLX|Chlorine Hill|Consumer goods|Bleach, bin bags and barbecue charcoal.
+GIS|Wheatfield Mills|Food and drink|Breakfast cereals, flour and yoghurt.
+K|Cornflake & Co.|Food and drink|Breakfast cereals and snack biscuits.
+HSY|Cocoa Valley Chocolate|Food and drink|America's favourite milk chocolate bars, owned partly by a charitable trust.
+CPB|Tinned Tomato Soup Co.|Food and drink|Famous tinned soups and snack crackers.
+HRL|Pinkmeat Provisions|Food and drink|Tinned meats, bacon and peanut butter.
+MKC|Pepperpot Spices|Food and drink|Herbs, spices and sauces in the supermarket aisle.
+SJM|Jamjar Foods|Food and drink|Jams, peanut butter and coffee.
+KR|Grocer's Mile|Retail|One of America's largest supermarket chains.
+WMT|Everyday Low Mart|Retail|Discount superstores started in a small town. Grew by selling cheaper than anyone.
+TGT|Bullseye Stores|Retail|Smart, cheap department stores.
+COST|Bulk Barn Club|Retail|Warehouse clubs. Members pay a yearly fee to buy in bulk at thin margins.
+HD|Builders' Yard Depot|Retail|Giant DIY and building supply warehouses.
+LOW|Hammer & Hinge|Retail|DIY and home improvement superstores.
+MCD|Golden Bun Burgers|Restaurants|The world's biggest burger chain. Also one of the world's biggest landlords.
+YUM|Fried Chicken Holdings|Restaurants|Fried chicken, pizza and taco chains, mostly run by franchisees.
+SBUX|Bean Street Coffee|Restaurants|Coffee shops on every corner, selling expensive milky coffee.
+DRI|Olive Garden Grills|Restaurants|Sit-down family restaurant chains.
+NKE|Swoosh Athletic|Consumer goods|Trainers and sportswear, sold by paying famous athletes.
+VFC|Northface Outfitters|Consumer goods|Outdoor clothing, skate shoes and jeans brands.
+TJX|Bargain Rails|Retail|Off-price clothing shops selling brands cheaply.
+ROST|Discount Dresser|Retail|Off-price clothing and homeware shops.
+GPS|Denim Gap Stores|Retail|Mid-price clothing chains for teenagers and families.
+M|Starlight Department Stores|Retail|Big old department stores in city centres and malls.
+JWN|Fifth Avenue Fashion|Retail|Upmarket department stores with famous service.
+BBY|Blue Tag Electronics|Retail|Electronics superstores. Survived the rise of online shopping, just.
+AZO|Spanner Auto Parts|Retail|Car parts shops for people who fix their own cars.
+ORLY|Gearbox Parts Co.|Retail|Car parts shops for mechanics and DIYers.
+TSCO|Farmstead Supply|Retail|Rural stores selling animal feed, fencing and tools.
+DG|Dollar Corner|Retail|Small discount shops in small towns.
+AMZN|Riverbank Online|Retail|An online bookshop that decided to sell everything, then rented out its computers.
+EBAY|Gavel Online Auctions|Retail|An online auction site where anyone can sell anything.
+DIS|Castle Mouse Entertainment|Media|Cartoons, films, theme parks and the toys that go with them.
+CMCSA|Cablelink Communications|Media|Cable TV, broadband and a TV network.
+NFLX|Redscreen Streaming|Media|Started by posting DVDs, then streamed films and made its own shows.
+PARA|Starpeak Pictures|Media|An old film studio and TV network.
+NYT|Grey Lady News|Media|A famous newspaper that learned to sell digital subscriptions.
+GCI|Main Street Newspapers|Media|Local newspapers across America. The internet took the adverts.
+OMC|Madison Agency Group|Media|Advertising agencies for big brands.
+IPG|Billboard Partners|Media|Advertising and marketing agencies.
+HAS|Rainy Day Games|Consumer goods|Board games and action figures.
+MAT|Dollhouse Toys|Consumer goods|Dolls and toy cars.
+EL|Velvet Cosmetics|Consumer goods|Luxury skincare and make-up.
+TAP|Rocky Brew Co.|Food and drink|Beer brands brewed in the mountains and beyond.
+STZ|Vineyard & Barrel|Food and drink|Imported beer, wine and spirits.
+BF-B|Kentucky Oak Whiskey|Food and drink|A famous Tennessee whiskey and other spirits.
+IBM|Big Blue Machines|Technology|Mainframe computers that ran the world's banks, then consulting.
+XRX|Copyfast|Technology|Invented the office photocopier. Then other people made cheaper ones.
+HPQ|Garage Printers|Technology|PCs and very profitable printer ink.
+TXN|Silicon Plains Instruments|Technology|Calculators, then chips that go in nearly everything.
+INTC|Microchip Giant|Technology|Made the chips inside most personal computers for decades.
+MSFT|Windowpane Software|Technology|Software for almost every office computer, then cloud computing.
+AAPL|Orchard Computers|Technology|Personal computers, then phones that everyone wanted. Nearly went bust in the 1990s.
+ORCL|Oracle Bay Databases|Technology|Database software that big companies find very hard to leave.
+CSCO|Bridgeway Networks|Technology|The routers and switches that carry internet traffic.
+QCOM|Wavelength Chips|Technology|Mobile phone chips and patents.
+ADBE|Pixel & Page Software|Technology|Software for designers and documents.
+AMD|Second Silicon|Technology|Always second to the big chipmaker, until it wasn't.
+NVDA|Greenleaf Graphics|Technology|Graphics chips for gamers that turned out to be perfect for AI.
+MU|Memory Lane Chips|Technology|Memory chips. Booms and busts every few years.
+AMAT|Waferworks Equipment|Technology|Machines that make computer chips.
+ADP|Payday Processing|Technology|Runs payroll for hundreds of thousands of employers.
+PAYX|Small Payroll Co.|Technology|Payroll services for small businesses.
+FISV|Ledger Link|Technology|Back-office software for banks.
+ADSK|Blueprint Software|Technology|Design software used by architects and engineers.
+INTU|Taxtime Software|Technology|Tax return and small-business accounts software.
+GOOGL|Searchlight|Technology|A search engine that sells adverts next to the results.
+META|Facebook-style Friends Network|Technology|A social network where your friends are the product's content and you are the audience for adverts.
+CRM|Cloudforce|Technology|Sales software rented online rather than installed.
+NOW|Ticketflow|Technology|Software that runs company IT help desks.
+T|Bell Telephone Co.|Telecoms|The old American telephone monopoly, broken up and stitched back together.
+VZ|Verity Wireless|Telecoms|Mobile phone networks and home broadband.
+MMM|Sticky Note Industries|Industrials|Tape, sticky notes, sandpaper and 60,000 other products.
+GE|General Electrical Works|Industrials|Light bulbs, jet engines, power stations and a giant finance arm. Once the world's most admired company.
+HON|Thermostat Industries|Industrials|Aircraft parts, factory controls and thermostats.
+CAT|Yellow Iron Machinery|Industrials|Bulldozers, diggers and mining trucks.
+DE|Green Tractor Co.|Industrials|Farm tractors and combine harvesters.
+BA|Skyward Aircraft|Industrials|Passenger jets and military planes.
+LMT|Stealth Defence|Industrials|Fighter jets and missiles for governments.
+RTX|Jet Engine Group|Industrials|Aircraft engines and defence electronics.
+GD|Ironside Dynamics|Industrials|Submarines, tanks and business jets.
+NOC|Bomber Systems|Industrials|Stealth bombers and spacecraft.
+EMR|Valve & Motor Co.|Industrials|Industrial valves, motors and controls.
+ETN|Power Switchgear|Industrials|Electrical equipment for buildings and data centres.
+ITW|Fastener Works|Industrials|Hundreds of small niche businesses making fasteners and equipment.
+DOV|Pump & Lift Co.|Industrials|Pumps, refrigeration and fuelling equipment.
+PH|Hydraulic Hose Co.|Industrials|Hydraulic parts for machines.
+CMI|Diesel Engine Works|Industrials|Diesel engines for lorries and generators.
+PCAR|Long Haul Trucks|Industrials|Big lorries for long-distance haulage.
+GWW|Toolbox Supply|Industrials|Supplies screws, gloves and tools to factories.
+FAST|Bolt Bin Supply|Industrials|Fasteners sold from vending machines in customers' factories.
+SWK|Hammerhead Tools|Industrials|Hand tools and power drills.
+WHR|Spin Cycle Appliances|Consumer goods|Washing machines and fridges.
+F|Model T Motors|Cars|A famous carmaker with a blue oval badge.
+GM|General Motor Works|Cars|Once the world's biggest carmaker. Went bust in 2009 and came back as a new company.
+GT|Blimp Tyres|Cars|Tyres, and a famous airship.
+UNP|Prairie Pacific Railroad|Transport|A freight railway across the American West.
+CSX|Eastern Seaboard Rail|Transport|A freight railway in the eastern United States.
+NSC|Southern Iron Rail|Transport|A freight railway in the American South.
+FDX|Overnight Express|Transport|Overnight parcel delivery by plane.
+UPS|Brown Van Parcels|Transport|Parcel delivery in brown vans.
+LUV|Sunny Skies Airline|Transport|A cheap, cheerful airline that only flies one type of plane.
+DAL|Delta Wing Airlines|Transport|A big, traditional airline.
+JBHT|Intermodal Haulage|Transport|Lorries that carry containers to and from trains.
+XOM|Standard Oil Giant|Energy|Finds, pumps and refines oil around the world.
+CVX|Pacific Petroleum|Energy|A huge oil and gas producer.
+COP|Prairie Oil & Gas|Energy|Drills for oil and gas.
+OXY|Desert Oil Co.|Energy|Oil fields in the American south west.
+SLB|Wellbore Services|Energy|Oil field services: tells oil companies where and how to drill.
+HAL|Fracking Services Co.|Energy|Oil field equipment and services.
+DUK|Carolina Power|Utilities|Electricity for millions of homes. Prices set by regulators.
+SO|Southern Power & Light|Utilities|Regulated electricity in the American South.
+ED|Big City Electric|Utilities|Electricity and gas for a huge city.
+AEP|Midwest Power Grid|Utilities|Electricity transmission across eleven states.
+D|Old Dominion Energy|Utilities|Electricity and gas in Virginia and beyond.
+EXC|Atomic Power Co.|Utilities|Runs nuclear power stations.
+NEE|Sunshine Power & Wind|Utilities|A Florida electricity company that became the world's biggest wind and solar builder.
+JNJ|Plaster & Powder Healthcare|Healthcare|Medicines, medical devices and household health brands.
+PFE|Blue Pill Pharma|Healthcare|One of the world's biggest drug companies.
+MRK|Cure Laboratories|Healthcare|Vaccines and prescription medicines.
+LLY|Insulin Labs|Healthcare|Insulin, then weight-loss medicines everyone wanted.
+ABT|Diagnostic Labs Co.|Healthcare|Medical tests, baby milk and heart devices.
+BMY|Bristol Square Pharma|Healthcare|Cancer and heart medicines.
+AMGN|Biotech Pioneers|Healthcare|One of the first big biotech drug makers.
+GILD|Antiviral Therapeutics|Healthcare|Medicines for HIV and hepatitis.
+MDT|Heartbeat Devices|Healthcare|Pacemakers and medical devices.
+BDX|Syringe Works|Healthcare|Needles, syringes and lab equipment.
+SYK|Hip & Knee Co.|Healthcare|Artificial joints and surgical tools.
+BAX|Drip Bag Healthcare|Healthcare|Hospital drips and kidney dialysis.
+UNH|Health Plan United|Healthcare|America's biggest health insurer.
+CVS|Corner Pharmacy|Healthcare|Pharmacies, health insurance and prescription management.
+WBA|High Street Chemist|Healthcare|Pharmacies on high streets in America and Britain.
+CAH|Medicine Wholesale Co.|Healthcare|Distributes medicines to pharmacies and hospitals.
+JPM|Morgan Street Bank|Banks and insurance|America's biggest bank.
+BAC|Nation's Bank|Banks and insurance|A huge high street bank that bought a mortgage lender at the worst moment.
+C|Citadel Banking Group|Banks and insurance|A global bank. Nearly collapsed in 2008.
+WFC|Stagecoach Bank|Banks and insurance|A traditional, conservative bank, until it wasn't.
+USB|Midwest Bancorp|Banks and insurance|A careful regional bank.
+PNC|Steel City Bank|Banks and insurance|A regional bank in Pennsylvania and beyond.
+AXP|Green Card Express|Banks and insurance|Charge cards for wealthy spenders and travellers.
+GS|Goldberg Partners|Banks and insurance|A Wall Street investment bank.
+MS|Wall Street Brokers|Banks and insurance|An investment bank and wealth manager.
+SCHW|Discount Brokerage Co.|Banks and insurance|Cheap share dealing for ordinary investors.
+AIG|Global Insurance Group|Banks and insurance|A giant insurer that sold insurance on mortgage bonds. Rescued in 2008.
+ALL|Good Hands Insurance|Banks and insurance|Car and home insurance.
+PGR|Flo's Car Insurance|Banks and insurance|Car insurance priced cleverly using data.
+TRV|Red Umbrella Insurance|Banks and insurance|Business and home insurance.
+CB|Fortress Insurance|Banks and insurance|Insures businesses against big risks.
+CINF|Hometown Mutual|Banks and insurance|Insurance sold through local agents.
+AFL|Duck Insurance|Banks and insurance|Cancer insurance, mostly sold in Japan.
+MMC|Broker & Risk Co.|Banks and insurance|Insurance brokers and consultants.
+BEN|Templeton Funds|Banks and insurance|A fund manager selling active funds.
+TROW|Patient Growth Funds|Banks and insurance|A fund manager known for long-term active funds.
+V|Blue Card Network|Banks and insurance|The payment network behind most debit and credit cards. Takes a tiny cut of every swipe.
+MA|Twin Circles Payments|Banks and insurance|The second big card payment network.
+SPGI|Ratings & Indexes Co.|Banks and insurance|Credit ratings and the share indexes that trackers follow.
+MCO|Bond Ratings Inc.|Banks and insurance|Credit ratings for bonds. Few competitors, huge profits.
+BRK-B|Omaha Holdings|Banks and insurance|A former textile mill turned into a collection of insurers, railways and great businesses.
+MKL|Little Omaha Insurance|Banks and insurance|A specialty insurer that invests its float in shares and businesses.
+SPG|Mall Landlord Trust|Property|Owns shopping malls.
+O|Monthly Rent REIT|Property|Owns thousands of shops rented on long leases, pays monthly dividends.
+PLD|Warehouse Estates|Property|Owns warehouses used by online shops.
+PSA|Lock-Up Storage|Property|Self-storage units.
+DD|Nylon Chemical Co.|Materials|Invented nylon. Chemicals and materials.
+DOW|Plastic Pellets Co.|Materials|Bulk chemicals and plastics.
+NEM|Gold Seekers Mining|Materials|Mines gold.
+FCX|Copper Mountain Mining|Materials|Mines copper and gold.
+NUE|Scrap Steel Co.|Materials|Makes steel from scrap in efficient mini-mills.
+X|Old Steel Works|Materials|A traditional steelmaker with old blast furnaces.
+IP|Paper & Pulp International|Materials|Cardboard boxes and paper.
+SHW|Painters' Choice|Materials|Paint, sold through its own shops.
+PPG|Glass & Coatings Co.|Materials|Paint and coatings for cars and buildings.
+ECL|Clean Kitchen Chemicals|Materials|Cleaning and hygiene services for restaurants and hotels.
+APD|Industrial Gases Co.|Materials|Oxygen, hydrogen and nitrogen for factories.
+VMC|Gravel & Stone|Materials|Quarries for crushed stone. Nobody ships gravel far, so each quarry is a local monopoly.
+MLM|Aggregate Quarries|Materials|Quarries and cement.
+WM|Bin Lorry Services|Industrials|Rubbish collection and landfill sites.
+RSG|Kerbside Waste Co.|Industrials|Rubbish collection.
+CTAS|Uniform Rentals|Industrials|Rents and cleans work uniforms.
+ROL|Pest Patrol|Industrials|Pest control.
+ULVR.L|Anglo-Dutch Household|UK companies|Soap, tea, ice cream and stock cubes sold all over the world.
+BP.L|British Petroleum Co.|UK companies|A British oil major. Suffered a huge oil spill in 2010.
+SHEL.L|Seashell Oil|UK companies|One of the world's biggest oil and gas companies.
+AZN.L|Cambridge Pharma|UK companies|A British drug company strong in cancer medicines.
+GSK.L|Brentford Pharma|UK companies|A British drug and vaccine maker.
+BATS.L|Imperial Leaf Tobacco|UK companies|Sells cigarettes around the world.
+IMB.L|Bristol Tobacco Co.|UK companies|Cigarettes and rolling tobacco.
+DGE.L|Highland Spirits|UK companies|Scotch whisky, vodka and a famous Irish stout.
+TSCO.L|Every Little Grocer|UK companies|Britain's biggest supermarket chain.
+SBRY.L|Orange Bag Grocers|UK companies|A traditional British supermarket chain.
+MKS.L|Pants & Percy|UK companies|Britain's classic high street clothes and food shop.
+NXT.L|Next Season Fashion|UK companies|High street and online clothing, run very well.
+RIO.L|Iron Ore Mining Co.|UK companies|Mines iron ore, copper and aluminium.
+HSBA.L|Hong Kong Harbour Bank|UK companies|A global bank founded to finance trade with Asia.
+LLOY.L|Black Horse Bank|UK companies|A British high street bank. Rescued by the taxpayer in 2008.
+BARC.L|Eagle Bank|UK companies|A British high street and investment bank.
+NWG.L|Royal Highland Bank|UK companies|Once briefly the world's biggest bank. Rescued in 2008.
+VOD.L|Ringtone Telecom|UK companies|A mobile network that bought rivals around the world at the top of a bubble.
+BT-A.L|British Telephone Co.|UK companies|Britain's old telephone monopoly.
+RR.L|Jet Turbine plc|UK companies|Aircraft engines, paid by the hour they fly.
+BA.L|British Defence Systems|UK companies|Warships, fighter jets and submarines.
+NG.L|National Grid plc|UK companies|Runs Britain's electricity and gas networks.
+SSE.L|Highland Power|UK companies|Electricity networks and wind farms.
+SVT.L|Midlands Water|UK companies|Water and sewage for the Midlands.
+UU.L|Northwest Water|UK companies|Water and sewage for the North West.
+REL.L|Scholar Data Group|UK companies|Scientific journals and legal data that professionals must have.
+EXPN.L|Credit Score Co.|UK companies|Credit scores for lenders.
+LSEG.L|City Exchange Group|UK companies|Runs a stock exchange and sells financial data.
+PRU.L|Man From the Pru|UK companies|Life insurance in Asia and Africa.
+LGEN.L|Umbrella Life|UK companies|Pensions and life insurance.
+AV.L|Norwich Union Life|UK companies|Insurance and pensions.
+CPG.L|Catering Compass|UK companies|Runs canteens for offices, schools and hospitals.
+WTB.L|Inn & Hotel Group|UK companies|Budget hotels.
+III.L|Investors in Industry|UK companies|A private equity investor that owns a big discount shop chain.
+SGE.L|Ledger Software|UK companies|Accounting software for small businesses.
+BNZL.L|Bunzl-style Distribution|UK companies|Distributes gloves, packaging and cleaning products.
+SMIN.L|Smiths Engineering|UK companies|Airport scanners and engineering.
+BDEV.L|New Homes Builders|UK companies|Builds houses across Britain.
+PSN.L|Hilltop Homes|UK companies|A British housebuilder.
+LAND.L|Westminster Land|UK companies|Owns London offices and shopping centres.
+WPP.L|Global Adverts plc|UK companies|One of the world's biggest advertising groups.
+ITV.L|Channel Three TV|UK companies|Britain's main commercial TV channel.
+KGF.L|DIY Kingfisher|UK companies|DIY superstores in Britain and France.
+ABF.L|Primark-style Foods|UK companies|Sugar, bread, tea and a cheap clothing chain.
+RKT.L|Bleach & Remedies|UK companies|Cleaning products and cold remedies.
+HLN.L|Consumer Health plc|UK companies|Toothpaste and painkillers.
+SPX.L|Steam Valve Engineering|UK companies|Steam systems and pumps for factories.
+HLMA.L|Safety Sensors Group|UK companies|Dozens of small companies making smoke detectors and safety kit.
