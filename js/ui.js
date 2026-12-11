@@ -31,7 +31,7 @@
   function cover() {
     document.body.dataset.decade = '1940';
     const saved = load();
-    const sandboxReady = !!window.BuffettSandbox;
+    const sandboxReady = E.hasSandbox();
     app.innerHTML = `
       <div class="cover">
         <header class="mast">
@@ -46,7 +46,7 @@
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0">
               ${saved && !saved.over ? `<button class="btn primary" id="continue">Continue: ${saved.year}, age ${saved.age}</button>` : ''}
               <button class="btn ${saved && !saved.over ? '' : 'primary'}" id="newgame">Start a new life in 1948</button>
-              <button class="btn" id="sandbox" ${sandboxReady ? '' : 'disabled'} title="${sandboxReady ? '' : 'Sandbox mode is being built'}">Sandbox mode${sandboxReady ? '' : ' (coming soon)'}</button>
+              <button class="btn" id="sandbox" ${sandboxReady ? '' : 'disabled'}>Sandbox: design your investor, 2027 to 2066</button>
             </div>
             ${E.hasStocks() ? '' : '<p class="note">The share price file (data/stocks.js) is not loaded, so the stock market is closed in this copy. Index funds still work. Run <span class="mono">node tools/fetch-stocks.mjs</span> to build it.</p>'}
             <h2 style="margin-top:20px">The chapters</h2>
@@ -68,10 +68,46 @@
     if (c) c.onclick = () => { s = saved; render(); };
     document.getElementById('newgame').onclick = () => {
       if (saved && !saved.over && !confirmInline('newgame')) return;
-      s = E.newGame({}); s.achievements = []; s.achMemo = {}; save(); render();
+      s = E.newGame({}); s.achievements = []; s.achMemo = {}; tab = 'ledger'; save(); render();
     };
     const sb = document.getElementById('sandbox');
-    if (sb && sandboxReady) sb.onclick = () => toast('Sandbox mode is coming in the next update.');
+    if (sb && sandboxReady) sb.onclick = () => avatarDesigner(saved);
+  }
+
+  // Sandbox: design your own investor.
+  function avatarDesigner(saved) {
+    const av = { skin: 1, hair: 0, style: 'short', suit: 0, glasses: false, tie: true };
+    const swatches = (name, list) => list.map((c, i) => `<button class="swatch" data-k="${name}" data-v="${i}" style="background:${c}" aria-label="${name} ${i + 1}"></button>`).join('');
+    const back = modal(`
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="avTitle">
+        <div class="guide-col" id="avPreview">${G.avatar(av)}</div>
+        <div>
+          <div class="kicker">Sandbox mode</div>
+          <h2 id="avTitle">Design your investor</h2>
+          <p>You start in 2027, aged 25, with a £32,000 job and £5,000 saved. The 40 companies on this stock market are invented, and their share prices follow their real business results. Read the annual reports and see if you can beat the index.</p>
+          <div class="form-grid" style="grid-template-columns:1fr 1fr">
+            <div class="field"><label for="avName">Name</label><input type="text" id="avName" maxlength="24" placeholder="Your name"></div>
+            <div class="field"><label for="avStyle">Hair</label><select id="avStyle">${['short', 'long', 'curly', 'bun', 'bald'].map((x) => `<option>${x}</option>`).join('')}</select></div>
+            <div class="field"><span class="label">Skin</span><div class="swatches">${swatches('skin', G.SKIN)}</div></div>
+            <div class="field"><span class="label">Hair colour</span><div class="swatches">${swatches('hair', G.HAIR)}</div></div>
+            <div class="field"><span class="label">Suit</span><div class="swatches">${swatches('suit', G.SUIT)}</div></div>
+            <div class="field"><label><input type="checkbox" id="avGlasses"> Glasses</label><label><input type="checkbox" id="avTie" checked> Tie</label></div>
+          </div>
+          <div class="choices" style="flex-direction:row;flex-wrap:wrap"><button class="btn primary" id="avGo">Start in 2027</button><button class="btn" id="close">Back</button></div>
+        </div>
+      </div>`);
+    const redraw = () => { back.querySelector('#avPreview').innerHTML = G.avatar(av); };
+    back.querySelectorAll('.swatch').forEach((b) => (b.onclick = () => { av[b.dataset.k] = Number(b.dataset.v); redraw(); }));
+    back.querySelector('#avStyle').onchange = (e) => { av.style = e.target.value; redraw(); };
+    back.querySelector('#avGlasses').onchange = (e) => { av.glasses = e.target.checked; redraw(); };
+    back.querySelector('#avTie').onchange = (e) => { av.tie = e.target.checked; redraw(); };
+    back.querySelector('#close').onclick = () => closeModal(back);
+    back.querySelector('#avGo').onclick = () => {
+      if (saved && !saved.over && !confirmInline('avGo')) return;
+      const name = back.querySelector('#avName').value.trim() || 'You';
+      closeModal(back);
+      s = E.newGame({ mode: 'sandbox', avatar: av, name }); s.achievements = []; s.achMemo = {}; tab = 'ledger'; save(); render();
+    };
   }
 
   // Two-click confirmation without a browser dialog.
@@ -100,7 +136,7 @@
     app.innerHTML = `
       <div class="page">
         <header class="masthead">
-          <div class="title"><b>The Long Game</b><span class="dateline">January ${s.year} · Age ${s.age} · Chapter ${ROMAN[ch.id]}: ${esc(ch.name)}</span></div>
+          <div class="title">${s.avatar ? `<span style="width:40px;display:inline-block;align-self:center">${G.avatar(s.avatar)}</span>` : ''}<b>The Long Game</b><span class="dateline">January ${s.year} · ${s.mode === 'sandbox' ? esc(s.name) + ', age ' + s.age + ' · Sandbox, year ' + (s.year - E.START_YEAR + 1) + ' of 40' : 'Age ' + s.age + ' · Chapter ' + ROMAN[ch.id] + ': ' + esc(ch.name)}</span></div>
           <nav class="tabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</button>`).join('')}</nav>
         </header>
         <section class="headline">
@@ -178,7 +214,7 @@
     el.innerHTML = `
       <div class="grid-main">
         <div class="card">
-          <div class="head"><h2>You versus the index fund, 1948 to today</h2><span class="label">log scale · same money paid in</span></div>
+          <div class="head"><h2>You versus the index fund, ${E.START_YEAR} to ${s.mode === 'sandbox' ? E.LAST_YEAR : 'today'}</h2><span class="label">log scale · same money paid in</span></div>
           <div class="legend">
             <span><i class="me"></i><b>Your investments</b> ${money(vi.mine)}</span>
             <span><i class="ix"></i><b>Same money in an index tracker</b> ${money(vi.twin)}</span>
@@ -186,7 +222,7 @@
           <div class="chart-wrap">${CH.lifeChart(s)}</div>
           <p class="note">${esc(verdict)}</p>
           <div class="stat-row">
-            <div class="stat"><span class="label">Paid in so far</span><b>${money(Math.max(0, vi.contributed))}</b></div>
+            <div class="stat"><span class="label">Paid in so far</span><b>${money(vi.contributed)}</b></div>
             <div class="stat"><span class="label">Fund fees paid</span><b>${money(s.stats.feesPaid)}</b></div>
             <div class="stat"><span class="label">Best market year</span><b>${best ? best.year + ' · ' + signed(best.mkt, 0) : '–'}</b></div>
             <div class="stat"><span class="label">Worst market year</span><b>${worst ? worst.year + ' · ' + signed(worst.mkt, 0) : '–'}</b></div>
@@ -352,7 +388,7 @@
     const th = (k, label, title) => `<th data-sort="${k}" title="${esc(title || '')}" class="${k === 'name' ? 'name' : ''}" aria-sort="${market.sort === k ? (market.dir > 0 ? 'ascending' : 'descending') : 'none'}">${label}${market.sort === k ? (market.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`;
     el.innerHTML = `
       <div class="card" style="margin-top:8px">
-        <div class="head"><h2>The whole market, January ${s.year}</h2><span class="label">real data from Robert Shiller</span></div>
+        <div class="head"><h2>The whole market, January ${s.year}</h2><span class="label">${s.mode === 'sandbox' ? 'fictional market' + (ms.recession ? ' · in recession' : '') : 'real data from Robert Shiller'}</span></div>
         <div class="mkt-stats">
           <div class="stat"><span class="label">Price / earnings</span><b>${ms.pe ? ms.pe.toFixed(1) : '–'}</b><span class="hint muted" style="font-size:12px">Years of profit you pay for</span></div>
           <div class="stat"><span class="label">Cyclically adjusted P/E</span><b>${ms.cape ? ms.cape.toFixed(1) : '–'}</b><span class="hint muted" style="font-size:12px">Long-run average about 17</span></div>
@@ -370,7 +406,7 @@
           <div class="field"><label for="sector">Sector</label><select id="sector"><option value="">All sectors</option>${sectors.map((x) => `<option ${x === market.sector ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
           <div class="field"><label for="region">Market</label><select id="region"><option value="">US and UK</option><option ${market.region === 'US' ? 'selected' : ''} value="US">US</option><option ${market.region === 'UK' ? 'selected' : ''} value="UK">UK</option></select></div>
         </div>
-        <p class="note">Prices are the real history of real companies, renamed so you judge the business, not the brand. You only ever see the past, never the future. All returns include dividends and are after inflation.</p>
+        <p class="note">${s.mode === 'sandbox' ? 'Invented companies. Their prices follow their profits, cash and debt over time, so open each share page and read the annual reports.' : 'Prices are the real history of real companies, renamed so you judge the business, not the brand. You only ever see the past, never the future. All returns include dividends and are after inflation.'}</p>
         <div class="table-box"><table class="market">
           <thead><tr>${th('name', 'Company')}${th('sector', 'Sector')}${th('r1', '1 year', 'Real total return over the last 12 months')}${th('r5', '5 yrs a year', 'Annualised real total return over 5 years')}${th('r10', '10 yrs a year')}${th('dividendYield', 'Yield', 'Dividend yield last year')}${th('vol', 'Volatility', 'How much the price swings, per year')}${th('maxDrawdown', 'Worst fall', 'Largest fall from a peak since listing')}</tr></thead>
           <tbody>${shown.map((x) => `<tr>
@@ -428,6 +464,7 @@
               <div class="stat"><span class="label">Worst fall from a peak</span><b class="loss">${pct(x.maxDrawdown, 0)}</b></div>
             </div>
           </div>
+          ${s.mode === 'sandbox' ? sandboxReports(id) : ''}
           <div class="grid-main" style="grid-template-columns:1fr 1fr;margin-top:12px">
             <div class="card">
               <h3>Buffett’s four questions</h3>
@@ -472,15 +509,36 @@
     }));
   }
 
+  function sandboxReports(id) {
+    const v = E.sandboxView(id);
+    if (!v) return '';
+    const reps = (v.reports || []).slice(-6);
+    const a = E.sandboxAnalyse(id);
+    const row = (label, f) => `<tr><td>${label}</td>${reps.map((r) => `<td>${f(r)}</td>`).join('')}</tr>`;
+    const m = (x) => x == null ? '–' : '£' + Math.round(x).toLocaleString('en-GB') + 'm';
+    const p = (x) => x == null ? '–' : (x * 100).toFixed(1) + '%';
+    return `<div class="grid-main" style="grid-template-columns:minmax(0,1fr) 340px;margin-top:12px">
+      <div class="card"><div class="head"><h3>Annual reports</h3><span class="label">P/E ${v.pe ? v.pe.toFixed(1) : '–'} · price/book ${v.priceToBook ? v.priceToBook.toFixed(2) : '–'} · yield ${p(v.dividendYield)}</span></div>
+        <div style="overflow-x:auto"><table class="holdings"><thead><tr><th>Year</th>${reps.map((r) => `<th>${r.year}</th>`).join('')}</tr></thead><tbody>
+          ${row('Revenue', (r) => m(r.revenue))}${row('Operating margin', (r) => p(r.operatingMargin))}${row('Net income', (r) => m(r.netIncome))}
+          ${row('Free cash flow', (r) => m(r.freeCashFlow))}${row('Return on capital', (r) => p(r.roic))}${row('Return on equity', (r) => p(r.roe))}
+          ${row('Net debt', (r) => m(r.netDebt))}${row('Dividend per share', (r) => r.dps == null ? '–' : r.dps.toFixed(1) + 'p')}${row('Shares in issue (m)', (r) => r.sharesOutstanding ? Math.round(r.sharesOutstanding) : '–')}
+        </tbody></table></div>
+        ${v.managementLetter && v.managementLetter.length ? `<h3>From the chief executive’s letter</h3>${v.managementLetter.map((l) => `<p class="note">“${esc(l)}”</p>`).join('')}` : ''}
+      </div>
+      ${a && a.checks ? `<div class="card"><h3>Mr Moat’s checklist · score ${a.buffettScore}/100</h3>${a.checks.map((c) => `<p style="margin:0"><b class="${c.pass ? 'gain' : 'loss'}">${c.pass ? '✓' : '✗'} ${esc(c.label)}.</b> <small>${esc(c.explain)}</small></p>`).join('')}</div>` : ''}
+    </div>`;
+  }
+
   // ---------------------------------------------------------------------------
   // Ask Mr Moat: lessons, quiz practice and glossary
   // ---------------------------------------------------------------------------
   function learn(el) {
-    const course = C.COURSE.filter((c) => c.year <= s.year);
+    const course = C.COURSE.filter((c) => c.year + (s.mode === 'sandbox' ? E.START_YEAR - 1948 : 0) <= s.year);
     const bank = window.QUIZ_BANK;
     el.innerHTML = `
       <div class="grid-main" style="grid-template-columns:260px minmax(0,1fr)">
-        <div class="guide-panel"><div class="bubble">${esc(C.CHAPTERS.find((c) => c.id === E.chapterFor(s.year).id).guide)}</div><div style="height:18px"></div>${G.svg('thinking')}<b style="font:700 20px var(--display)">Mr Moat</b></div>
+        <div class="guide-panel"><div class="bubble">${esc(s.mode === 'sandbox' ? 'Read the annual reports. Look for high returns on capital, steady margins, cash that matches profits and modest debt. Then ask whether the price is sensible.' : C.CHAPTERS.find((c) => c.id === E.chapterFor(s.year).id).guide)}</div><div style="height:18px"></div>${G.svg('thinking')}<b style="font:700 20px var(--display)">Mr Moat</b></div>
         <div style="display:flex;flex-direction:column;gap:16px">
           <div class="card"><h2>Lessons you have learned (${s.lessons.length} of ${Object.keys(C.LESSONS).length})</h2>
             ${s.lessons.length ? s.lessons.map((k) => `<p style="margin:0"><b>${esc(C.LESSONS[k].title)}.</b> ${esc(C.LESSONS[k].text)}</p>`).join('') : '<p class="note">Lessons appear as life teaches them.</p>'}</div>
@@ -497,7 +555,7 @@
 
   function quizCard() { return '<div class="card"><h2>Test yourself</h2><div id="quizBox"></div></div>'; }
   function wireQuiz(box, bank) {
-    const chapters = (bank.chapters || []).filter((c) => !c.years || c.years[0] <= s.year);
+    const chapters = (bank.chapters || []).filter((c) => s.mode === 'sandbox' || !c.years || c.years[0] <= s.year);
     const qs = chapters.flatMap((c) => c.questions.map((q) => ({ ...q, chapter: c.title })));
     if (!qs.length) { box.innerHTML = '<p class="note">Questions unlock as you reach each chapter.</p>'; return; }
     const q = qs[Math.floor(Math.random() * qs.length)];
@@ -542,10 +600,11 @@
         <div class="honours">${ms.map(({ m, at }) => `<div class="honour ${at ? '' : 'locked'}"><div><b>${esc(m.label)}</b><br><small class="muted">${at ? `Reached at ${at.age}, in ${at.year}` : 'Not yet'}</small></div></div>`).join('')}</div>
       </div>
       <div class="card" style="margin-top:16px"><h2>Honours</h2>
-        ${A ? `<div class="honours">${A.map((a) => {
+        ${A ? `<div class="honours">${(window.BuffettAchievements.forMode ? window.BuffettAchievements.forMode(s.mode || 'story') : A).map((a) => {
           const got = (s.achievements || []).includes(a.id);
           if (a.secret && !got) return `<div class="honour locked"><div><b>Secret honour</b><br><small class="muted">Keep playing.</small></div></div>`;
-          return `<div class="honour ${got ? '' : 'locked'}">${a.icon || ''}<div><b>${esc(a.name)}</b> <small class="muted">${esc(a.tier || '')}</small><br><small>${esc(got ? a.description : a.hint || a.description)}</small></div></div>`;
+          const icon = window.BuffettAchievements && window.BuffettAchievements.iconSVG ? window.BuffettAchievements.iconSVG(a) : '';
+          return `<div class="honour ${got ? '' : 'locked'}">${icon}<div><b>${esc(a.name)}</b> <small class="muted">${esc(a.tier || '')}</small><br><small>${esc(got ? a.description : a.hint || a.description)}</small></div></div>`;
         }).join('')}</div>` : '<p class="note">Honours are not loaded in this copy.</p>'}
       </div>`;
   }
@@ -591,8 +650,8 @@
     const ev = E.currentEvent(s);
     if (!ev) return;
     if (ev.kind === 'end') { s.queue = []; save(); showEnd(); return; }
-    const mood = ev.kind === 'crash' ? 'warning' : ev.kind === 'milestone' ? 'delighted' : ev.kind === 'course' || ev.kind === 'news' ? 'thinking' : 'pleased';
-    const kicker = ev.kind === 'chapter' ? ev.sub : ev.kind === 'news' ? 'From the archive · ' + ev.sub : ev.kind === 'course' ? ev.sub : ev.kind === 'crash' ? 'Market alert · ' + s.year : ev.kind === 'milestone' ? 'Milestone' : String(s.year);
+    const mood = ev.kind === 'crash' ? 'warning' : ev.kind === 'milestone' ? 'delighted' : ev.kind === 'course' || ev.kind === 'news' || ev.kind === 'story' ? 'thinking' : 'pleased';
+    const kicker = ev.kind === 'chapter' || ev.kind === 'story' ? ev.sub : ev.kind === 'news' ? 'From the archive · ' + ev.sub : ev.kind === 'course' ? ev.sub : ev.kind === 'crash' ? 'Market alert · ' + s.year : ev.kind === 'milestone' ? 'Milestone' : String(s.year);
     const say = ev.guide || (ev.kind === 'life' ? 'Think about the next 40 years, not the next 40 days.' : quote());
     const stats = ev.stats ? `<p class="mono muted" style="font-size:12px">Market now: P/E ${ev.stats.pe ? ev.stats.pe.toFixed(1) : '–'} · CAPE ${ev.stats.cape ? ev.stats.cape.toFixed(1) : '–'} · dividend yield ${pct(ev.stats.dividendYield)} · inflation ${pct(ev.stats.inflation)}</p>` : '';
     const back = modal(`
@@ -604,6 +663,7 @@
           ${(ev.body || []).map((p) => `<p>${esc(p)}</p>`).join('')}
           ${stats}
           ${ev.lesson ? `<p class="lesson">${esc(ev.lesson)}</p>` : ''}
+          ${ev.quote && ev.quote !== ev.guide ? `<p class="note">${esc(ev.quote)}</p>` : ''}
           ${ev.quiz ? `<p style="font-weight:700">${esc(ev.quiz.q)}</p>` : ''}
           <div class="choices" id="choices">${ev.choices.map((c, i) => `<button class="btn ${i === 0 && ev.choices.length === 1 ? 'primary' : ''}" data-choice="${i}">${esc(c.label)}${c.hint ? `<small>${esc(c.hint)}</small>` : ''}</button>`).join('')}</div>
           <div id="outcome"></div>
@@ -646,11 +706,14 @@
     const sc = E.scorecard(s);
     const vi = E.versusIndex(s);
     const owned = Object.keys(s.everOwned || {}).map((id) => E.STOCK_INDEX[id]).filter(Boolean);
-    const reveal = owned.map((st) => `<li><b>${esc(st.name)}</b> was really <b>${esc(atob(st.t))}</b></li>`).join('');
+    const reveal = owned.map((st) => {
+      if (s.mode === 'sandbox') { const x = E.sandboxExplain(st.id); const l = x && (x.summary || (x.lessons && x.lessons[0])); return `<li><b>${esc(st.name)}</b>${l ? ': ' + esc(typeof l === 'string' ? l : JSON.stringify(l)) : ''}</li>`; }
+      return st.t ? `<li><b>${esc(st.name)}</b> was really <b>${esc(atob(st.t))}</b></li>` : '';
+    }).join('');
     const back = modal(`
       <div class="modal wide">
         <div>
-          <div class="kicker">The Long Game · 1948 to ${E.LAST_YEAR}</div>
+          <div class="kicker">The Long Game · ${E.START_YEAR} to ${E.LAST_YEAR}</div>
           <h2>Your life in money: ${esc(sc.tier)}</h2>
           <div class="stat-row">
             <div class="stat"><span class="label">Net worth today</span><b>${money(sc.netWorth)}</b></div>
@@ -661,13 +724,13 @@
           <div class="chart-wrap" style="margin-top:12px">${CH.lifeChart(s)}</div>
           <h3 style="margin-top:12px">Report card</h3>
           <table class="holdings"><tbody>${sc.grades.map((g) => `<tr><td><b>${esc(g.key)}</b></td><td class="mono" style="font-size:20px">${g.grade}</td><td style="text-align:left">${esc(g.note)}</td></tr>`).join('')}</tbody></table>
-          ${reveal ? `<h3 style="margin-top:12px">The real companies behind the names</h3><ul>${reveal}</ul>` : ''}
-          <p class="note" style="margin-top:12px">Being born in 1930 was lucky. Buffett calls it winning the "ovarian lottery": the US and UK markets of 1948 to today were some of the best in history. Future returns may be lower, which makes low costs and good habits matter even more.</p>
+          ${reveal ? `<h3 style="margin-top:12px">${s.mode === 'sandbox' ? 'What was really going on inside your companies' : 'The real companies behind the names'}</h3><ul>${reveal}</ul>` : ''}
+          <p class="note" style="margin-top:12px" ${s.mode === 'sandbox' ? 'hidden' : ''}>Being born in 1930 was lucky. Buffett calls it winning the "ovarian lottery": the US and UK markets of 1948 to today were some of the best in history. Future returns may be lower, which makes low costs and good habits matter even more.</p>
           <div class="choices" style="flex-direction:row;flex-wrap:wrap"><button class="btn primary" id="again">Play another life</button><button class="btn" id="close">Close</button></div>
         </div>
       </div>`);
     back.querySelector('#close').onclick = () => closeModal(back);
-    back.querySelector('#again').onclick = () => { closeModal(back); s = E.newGame({}); s.achievements = []; s.achMemo = {}; save(); tab = 'ledger'; render(); };
+    back.querySelector('#again').onclick = () => { closeModal(back); save(); s = null; cover(); };
   }
 
   // Expose a tiny hook for tests and the console.

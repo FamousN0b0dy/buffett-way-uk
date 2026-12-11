@@ -11,9 +11,11 @@
 (function (root) {
   'use strict';
   const isNode = typeof module !== 'undefined' && module.exports;
-  const M = root.BW_MARKET || (isNode ? require('../data/market.js') : null);
+  const REAL_M = root.BW_MARKET || (isNode ? require('../data/market.js') : null);
+  let M = REAL_M;
   const C = root.BW_CONTENT || (isNode ? require('./content.js') : null);
   const STOCKS = root.BW_STOCKS || (isNode ? safeRequire('../data/stocks.js') : null);
+  const SANDBOX = root.BuffettSandbox || (isNode ? safeRequire('./sandbox/market.js') : null);
 
   function safeRequire(p) { try { return require(p); } catch (e) { return null; } }
 
@@ -32,8 +34,10 @@
     cardApr: 0.229
   };
 
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const BIRTH_YEAR = 1930;
   const START_YEAR = 1948;
+  const SANDBOX_START = 2027, SANDBOX_YEARS = 40, SANDBOX_AGE = 25;
 
   const ASSETS = {
     tracker: { name: 'Stock market tracker', short: 'Tracker', fee: 0.001, equity: true, about: 'Owns every company in the market for a tiny fee. Follows the real market.' },
@@ -67,7 +71,8 @@
   // ---------------------------------------------------------------------------
   // Market series: real (inflation-adjusted) price indices per month.
   // ---------------------------------------------------------------------------
-  const SERIES = buildSeries();
+  const REAL_SERIES = buildSeries();
+  let SERIES = REAL_SERIES;
 
   function buildSeries() {
     const n = M.months.length;
@@ -91,14 +96,16 @@
     return { tr, bond, cashRate, infl };
   }
 
-  function monthIndex(year, month) { // month 0..11
-    const key = year + '-' + String(month + 1).padStart(2, '0');
-    const i = M.months.indexOf(key);
-    return i === -1 ? M.months.length - 1 : i;
+  function monthIndex(year, month) { // month 0..11; may point past the data for the future
+    const y0 = Number(M.months[0].slice(0, 4)), m0 = Number(M.months[0].slice(5, 7)) - 1;
+    return (year - y0) * 12 + (month - m0);
   }
-  const LAST_YEAR = Number(M.months[M.months.length - 1].slice(0, 4));
+  const REAL_LAST_YEAR = Number(REAL_M.months[REAL_M.months.length - 1].slice(0, 4));
+  let LAST_YEAR = REAL_LAST_YEAR;
+  let FIRST_YEAR = START_YEAR;
 
   function marketStats(year) {
+    if (M.sandbox) return sandboxStats();
     const i = monthIndex(year, 0);
     const p = M.price[i], d = M.div[i], e = M.earn[i];
     let e10 = 0, k = 0;
@@ -122,20 +129,22 @@
   // Individual stocks (data/stocks.js): real adjusted monthly prices for
   // renamed companies. Optional; the game plays without them.
   // ---------------------------------------------------------------------------
-  const STOCK_INDEX = {};
+  const REAL_STOCK_INDEX = {};
   if (STOCKS && STOCKS.list) {
     for (const st of STOCKS.list) {
-      st.startIndex = M.months.indexOf(st.start);
-      STOCK_INDEX[st.id] = st;
+      st.startIndex = REAL_M.months.indexOf(st.start);
+      REAL_STOCK_INDEX[st.id] = st;
     }
   }
+  let STOCK_INDEX = REAL_STOCK_INDEX;
+  let STOCK_LIST = STOCKS && STOCKS.list ? STOCKS.list : [];
   function stockPrice(id, mi) {
     const st = STOCK_INDEX[id];
     if (!st) return 0;
     const k = mi - st.startIndex;
     if (k < 0) return st.p[0];
     if (k >= st.p.length) return st.p[st.p.length - 1];
-    return st.p[k] * M.cpi[st.startIndex] / M.cpi[mi]; // deflate to real
+    return M.sandbox ? st.p[k] : st.p[k] * M.cpi[st.startIndex] / M.cpi[mi]; // deflate to real
   }
   function stockAlive(id, mi) {
     const st = STOCK_INDEX[id];
@@ -166,7 +175,7 @@
     let peak = 0, dd = 0;
     for (let k = first; k <= mi; k++) { peak = Math.max(peak, p(k)); dd = Math.min(dd, p(k) / peak - 1); }
     const year = Number(M.months[mi].slice(0, 4));
-    const dy = st.dy[year - 1] != null ? st.dy[year - 1] : null;
+    const dy = M.sandbox ? (sbMarket && sbMarket.view(id) ? sbMarket.view(id).dividendYield : null) : st.dy[year - 1] != null ? st.dy[year - 1] : null;
     const divYears = Object.keys(st.dy).map(Number).filter((y) => y < year);
     let divStreak = 0;
     for (let y = year - 1; st.dy[y] != null; y--) divStreak++;
@@ -187,7 +196,79 @@
   }
   function listedStocks(s) {
     const mi = s.mi;
-    return (STOCKS && STOCKS.list ? STOCKS.list : []).filter((st) => stockAlive(st.id, mi));
+    return STOCK_LIST.filter((st) => stockAlive(st.id, mi));
+  }
+
+  // ---------------------------------------------------------------------------
+  // Sandbox mode: a market of fictional companies (js/sandbox/market.js) run in
+  // lockstep with the game. It is rebuilt from its seed on load, so only the
+  // seed and the month count are saved.
+  // ---------------------------------------------------------------------------
+  let sbMarket = null;
+  function sandboxProvider(seed) {
+    sbMarket = SANDBOX.createMarket({ seed, numCompanies: 40, startYear: SANDBOX_START });
+    const P = { sandbox: true, months: [], price: [], div: [], earn: [], cpi: [], rate: [] };
+    const ser = { tr: [], bond: [], cashRate: [], infl: [] };
+    M = P; SERIES = ser; STOCK_INDEX = {}; STOCK_LIST = [];
+    FIRST_YEAR = SANDBOX_START; LAST_YEAR = SANDBOX_START + SANDBOX_YEARS - 1;
+    recordSandboxMonth();
+    return P;
+  }
+  function recordSandboxMonth(stepResult) {
+    const d = sbMarket.date();
+    const P = M, ser = SERIES, i = P.months.length;
+    P.months.push(d.year + '-' + String(d.month + 1).padStart(2, '0'));
+    const econ = sbMarket.economy();
+    P.price.push(1); P.div.push(0.035); P.earn.push(0); P.cpi.push(1); P.rate.push(econ.giltYield * 100);
+    ser.tr.push(sbMarket.index.totalReturnLevel / 100);
+    const y = econ.giltYield;
+    ser.bond.push(i ? ser.bond[i - 1] * (1 + P.rate[i - 1] / 1200 - 7.5 * (y - P.rate[i - 1] / 100)) : 1);
+    ser.cashRate.push(Math.max(0.002, y - 0.005)); ser.infl.push(0);
+    const divs = {};
+    if (stepResult) for (const dv of stepResult.dividends) divs[dv.companyId] = (divs[dv.companyId] || 0) + dv.perShare;
+    for (const c of sbMarket.list()) {
+      if (c.status && c.status !== 'listed') continue;
+      let st = STOCK_INDEX[c.id];
+      if (!st) {
+        st = { id: c.id, name: c.name, sector: c.sectorName, desc: c.description, start: P.months[i], startIndex: i, p: [], dy: {}, cur: 'GBp', ticker: c.ticker, t: '' };
+        STOCK_INDEX[c.id] = st; STOCK_LIST.push(st);
+        st._raw = c.price;
+        st.p.push(1);
+        continue;
+      }
+      const prevRaw = st._raw;
+      const adj = prevRaw > 0 ? (c.price + (divs[c.id] || 0)) / prevRaw : 1;
+      st.p.push(st.p[st.p.length - 1] * adj);
+      st._raw = c.price;
+    }
+    if (stepResult) for (const ev of stepResult.events) {
+      if (ev.type === 'bankruptcy' && STOCK_INDEX[ev.companyId]) STOCK_INDEX[ev.companyId].end = 'bust';
+    }
+  }
+  function sandboxAdvance(s, months) {
+    const out = [];
+    for (let k = 0; k < months; k++) { const r = sbMarket.step(); recordSandboxMonth(r); out.push(...r.events); }
+    return out;
+  }
+  function sandboxStats() {
+    const L = sbMarket.list().filter((c) => !c.status || c.status === 'listed');
+    let cap = 0, earn = 0, div = 0;
+    for (const c of L) { cap += c.marketCap; if (c.pe > 0) earn += c.marketCap / c.pe; div += c.marketCap * (c.dividendYield || 0); }
+    const e = sbMarket.economy();
+    return { index: sbMarket.index.level, pe: earn > 0 ? cap / earn : null, cape: null, dividendYield: cap ? div / cap : 0, bondYield: e.giltYield, inflation: 0, cashRate: Math.max(0.002, e.giltYield - 0.005), recession: e.recession, gdpGrowth: e.gdpGrowth };
+  }
+  // Point the engine at the right market for this game (call after load).
+  function useMarket(s) {
+    if (s && s.mode === 'sandbox') {
+      if (!SANDBOX) throw new Error('Sandbox market is not loaded');
+      sandboxProvider(s.sbSeed);
+      const target = s.mi;
+      while (M.months.length - 1 < target) { const r = sbMarket.step(); recordSandboxMonth(r); }
+    } else {
+      M = REAL_M; SERIES = REAL_SERIES; STOCK_INDEX = REAL_STOCK_INDEX; STOCK_LIST = STOCKS && STOCKS.list ? STOCKS.list : [];
+      FIRST_YEAR = START_YEAR; LAST_YEAR = REAL_LAST_YEAR; sbMarket = null;
+    }
+    ENGINE.STOCK_INDEX = STOCK_INDEX; ENGINE.months = M.months; ENGINE.START_YEAR = FIRST_YEAR; ENGINE.LAST_YEAR = LAST_YEAR;
   }
 
   // ---------------------------------------------------------------------------
@@ -195,10 +276,13 @@
   // ---------------------------------------------------------------------------
   function newGame(opts) {
     opts = opts || {};
+    const sandbox = opts.mode === 'sandbox';
+    const seed0 = opts.seed != null ? opts.seed : Math.floor(Math.random() * 1e9);
+    useMarket(sandbox ? { mode: 'sandbox', sbSeed: seed0, mi: 0 } : null);
     const s = {
       v: 2,
-      seed: opts.seed != null ? opts.seed : Math.floor(Math.random() * 1e9),
-      year: START_YEAR, age: START_YEAR - BIRTH_YEAR, mi: monthIndex(START_YEAR, 0),
+      seed: seed0, mode: sandbox ? 'sandbox' : 'story', sbSeed: seed0, avatar: opts.avatar || null,
+      year: FIRST_YEAR, age: sandbox ? SANDBOX_AGE : START_YEAR - BIRTH_YEAR, mi: monthIndex(FIRST_YEAR, 0),
       name: opts.name || 'You',
       path: null, working: false, retired: false,
       salary: 0, growthBoost: 0, monthsOut: 0, studentLoan: false,
@@ -226,9 +310,10 @@
       over: false
     };
     s.rng = s.seed | 0;
+    if (sandbox) { s.path = 'work'; s.working = true; s.salary = opts.salary || 32000; s.cash = 5000; s.name = opts.name || 'You'; }
     // Each game gets its own luck for the managed fund (yearly real alpha before fees).
     s.activeAlpha = {};
-    for (let y = START_YEAR; y <= LAST_YEAR; y++) s.activeAlpha[y] = -0.004 + randn(s) * 0.035;
+    for (let y = FIRST_YEAR; y <= LAST_YEAR; y++) s.activeAlpha[y] = -0.004 + randn(s) * 0.035;
     recordMonth(s);
     queueYearStart(s);
     return s;
@@ -267,7 +352,9 @@
   function invested(s) { return wrapperValue(s, 'isa') + wrapperValue(s, 'gia') + wrapperValue(s, 'sipp'); }
   function versusIndex(s) {
     const mine = invested(s), twin = s.twin;
-    return { mine, twin, diff: mine - twin, ratio: twin > 0 ? mine / twin - 1 : 0, contributed: s.contributed };
+    const paidIn = s.paidIn || 0, out = s.withdrawn || 0;
+    return { mine, twin, diff: mine - twin, ratio: twin > 0 ? mine / twin - 1 : 0, contributed: paidIn, netContributed: s.contributed, withdrawn: out,
+      myReturn: paidIn > 0 ? (mine + out) / paidIn - 1 : 0, indexReturn: paidIn > 0 ? (twin + out) / paidIn - 1 : 0 };
   }
   function investable(s) { return wrapperValue(s, 'isa') + wrapperValue(s, 'gia'); }
 
@@ -317,15 +404,19 @@
   function contribute(s, w, amount, mix) {
     if (amount <= 0) return;
     addToWrapper(s, w, amount, mix);
-    s.twin += amount; s.contributed += amount;
+    s.twin += amount; s.contributed += amount; s.paidIn = (s.paidIn || 0) + amount;
   }
+  // Withdrawals shrink the twin by the same fraction of the pot, so a big gift
+  // or retirement spending never drains a smaller twin faster than yours.
   function withdraw(s, w, need) {
+    const before = invested(s);
     const got = raiseFromWrapper(s, w, need);
-    twinOut(s, got);
+    twinOut(s, got, before);
     return got;
   }
-  function twinOut(s, amount) {
-    s.twin = Math.max(0, s.twin - amount); s.contributed -= amount;
+  function twinOut(s, amount, before) {
+    const frac = before > 0 ? Math.min(1, amount / before) : 1;
+    s.twin = Math.max(0, s.twin * (1 - frac)); s.contributed -= amount; s.withdrawn = (s.withdrawn || 0) + amount;
   }
   // Sell from a wrapper, cash first, then non-stock funds pro rata, then stocks.
   function raiseFromWrapper(s, w, need) {
@@ -554,7 +645,11 @@
       if (extra > 500) rep.swept = investCash(s, extra);
     }
 
-    // 5. Month by month through the real market.
+    // 5. Month by month through the market.
+    if (M.sandbox) {
+      const evs = sandboxAdvance(s, 12);
+      rep.sandboxEvents = evs;
+    }
     const startMi = s.mi;
     const mkStart = SERIES.tr[startMi];
     let peak = netWorth(s), worstDrop = 0, mktPeak = mkStart, mktWorst = 0;
@@ -618,7 +713,7 @@
       if (s.path === 'uni') g += 0.008;
       s.salary *= 1 + g + s.growthBoost;
     }
-    if (s.path === 'uni' && s.age === 21) { s.working = true; s.salary = 31000; s.studentLoan = true; addLog(s, 'You graduate and start your first graduate job on £31,000.', 'good'); }
+    if (s.path === 'uni' && s.age === 21 && s.mode !== 'sandbox') { s.working = true; s.salary = 31000; s.studentLoan = true; addLog(s, 'You graduate and start your first graduate job on £31,000.', 'good'); }
     if (s.studentLoan && s.age >= 61) { s.studentLoan = false; addLog(s, 'Your student loan is written off after 40 years.', 'info'); }
     if (s.working && s.age >= s.retireAge) retire(s);
 
@@ -627,6 +722,7 @@
     s.yearly.push({ year: rep.year, age: prevAge, nw: rep.endNw, mkt: rep.marketReturn, infl: rep.inflation });
     checkMilestones(s);
     if (s.year > LAST_YEAR || s.age > 96) { endGame(s); return rep; }
+    if (rep.sandboxEvents) queueSandboxNews(s, rep.sandboxEvents);
     queueAfterYear(s, rep);
     queueYearStart(s);
     return rep;
@@ -720,14 +816,25 @@
   }
 
   function queueYearStart(s) {
-    const ch = chapterFor(s.year);
-    if (!s.seen['ch' + ch.id]) { s.seen['ch' + ch.id] = true; s.queue.push({ id: 'chapter', ch: ch.id }); }
-    if (s.year === START_YEAR) { s.queue.push({ id: 'tutorial' }); s.queue.push({ id: 'path' }); }
-    for (const h of C.HISTORY) if ((h.when === 'start' ? h.year === s.year : h.year === s.year - 1) && !s.seen['h' + h.year + h.title]) {
-      s.seen['h' + h.year + h.title] = true;
-      s.queue.push({ id: 'history', year: h.year, title: h.title });
-    }
-    for (const lessonYear of C.COURSE) if (lessonYear.year === s.year && !s.seen['c' + lessonYear.key]) {
+    const sandbox = s.mode === 'sandbox';
+    if (!sandbox) {
+      const ch = chapterFor(s.year);
+      if (!s.seen['ch' + ch.id]) { s.seen['ch' + ch.id] = true; s.queue.push({ id: 'chapter', ch: ch.id }); }
+      if (s.year === START_YEAR) { s.queue.push({ id: 'tutorial' }); s.queue.push({ id: 'path' }); }
+      for (const h of C.HISTORY) if ((h.when === 'start' ? h.year === s.year : h.year === s.year - 1) && !s.seen['h' + h.year + h.title]) {
+        s.seen['h' + h.year + h.title] = true;
+        s.queue.push({ id: 'history', year: h.year, title: h.title });
+      }
+      const story = root.BUFFETT_STORY;
+      if (story && story.chapters) for (const chp of story.chapters) for (const [bi, b] of (chp.beats || []).entries()) {
+        const by = b.trigger ? b.trigger.year : b.year;
+        const key = 'sb' + chp.id + bi;
+        if (s.seen[key]) continue;
+        if ((b.backstory && s.year === START_YEAR) || (!b.backstory && by === s.year)) { s.seen[key] = true; s.queue.push({ id: 'story', ch: chp.id, beat: bi }); }
+      }
+    } else if (s.year === SANDBOX_START) s.queue.push({ id: 'sandboxIntro' });
+    const offset = sandbox ? SANDBOX_START - START_YEAR : 0;
+    for (const lessonYear of C.COURSE) if (lessonYear.year + offset === s.year && !s.seen['c' + lessonYear.key]) {
       s.seen['c' + lessonYear.key] = true;
       s.queue.push({ id: 'course', key: lessonYear.key });
     }
@@ -755,6 +862,18 @@
       const since = SERIES.tr[s.mi] / SERIES.tr[s.flags.panicMi] - 1;
       s.queue.push({ id: 'rebound', since });
     }
+  }
+
+  function queueSandboxNews(s, events) {
+    const held = new Set();
+    for (const w in s.accounts) for (const k in s.accounts[w]) if (k.startsWith('stk:')) held.add(k.slice(4));
+    const items = [];
+    for (const ev of events) {
+      const mine = ev.companyId && held.has(ev.companyId);
+      if (ev.type === 'recession' || ev.type === 'bankruptcy' || (mine && ev.type !== 'results')) items.push(ev);
+      if (ev.companyId || ev.type === 'recession') addLog(s, (ev.headline || ev.text || ev.type), mine ? 'event' : 'info');
+    }
+    if (items.length) s.queue.push({ id: 'sbnews', items: items.slice(0, 4).map((e) => ({ type: e.type, text: e.headline || e.text || e.type, mine: !!(e.companyId && held.has(e.companyId)) })) });
   }
 
   function currentEvent(s) {
@@ -799,6 +918,20 @@
         return { kind: 'milestone', title: ms.label, body: [H.milestone(s, ms, api)], choices: [{ label: 'Keep rolling' }] };
       }
       case 'end': return { kind: 'end', title: 'Your life in money', body: [], choices: [] };
+      case 'story': {
+        const chp = root.BUFFETT_STORY.chapters.find((c) => c.id === q.ch);
+        const b = chp.beats[q.beat];
+        const lines = (b.dialogue || []).map((d) => d.text);
+        const uk = b.ukToday || b.ukApplication;
+        const body = [b.summary || b.text, ...(b.events || []).map((e) => e.text)].filter(Boolean);
+        if (b.ukThen && b.ukThen.text) body.push('In Britain then: ' + b.ukThen.text);
+        if (uk && uk.text) body.push('In Britain today: ' + uk.text);
+        const lesson = b.lesson ? (b.lesson.title + (b.lesson.principle ? ': ' + b.lesson.principle : '')) : null;
+        const qt = b.lesson && b.lesson.quote ? '\u201c' + b.lesson.quote.text + '\u201d (' + (b.lesson.quote.source || 'Warren Buffett') + ')' : null;
+        return { kind: 'story', title: b.title || chp.title, sub: (b.month ? MONTHS[b.month - 1] + ' ' : '') + (b.year || '') + ' \u00b7 ' + chp.title, body, lesson, guide: lines[0] ? lines.join(' ') : qt, quote: qt, choices: [{ label: 'Carry on' }] };
+      }
+      case 'sandboxIntro': return { kind: 'guide', title: H.sandboxIntro.title, body: H.sandboxIntro.body, guide: H.sandboxIntro.guide, choices: [{ label: 'Let\u2019s go' }] };
+      case 'sbnews': return { kind: 'news', title: q.items.some((i) => i.mine) ? 'News about your shares' : 'Market news', sub: String(s.year - 1), body: q.items.map((i) => (i.mine ? 'You own this: ' : '') + i.text), choices: [{ label: 'Noted' }] };
       default: return { kind: 'info', title: q.id, body: [], choices: [{ label: 'OK' }] };
     }
   }
@@ -850,12 +983,12 @@
   function endGame(s) {
     s.over = true;
     s.queue = [{ id: 'end' }];
-    addLog(s, 'The game ends in ' + LAST_YEAR + ', today.', 'milestone');
+    addLog(s, s.mode === 'sandbox' ? 'Your sandbox career is complete.' : 'The game ends in ' + LAST_YEAR + ', today.', 'milestone');
   }
 
   function scorecard(s) {
     const nw = netWorth(s);
-    const at67 = s.yearly.find((y) => y.age === 66);
+    const at67 = s.yearly.find((y) => y.age === 66) || (s.mode === 'sandbox' ? s.yearly[s.yearly.length - 1] : null);
     const peak = s.yearly.reduce((a, y) => Math.max(a, y.nw), 0);
     const avgPot = s.yearly.reduce((a, y) => a + Math.max(0, y.nw), 0) / Math.max(1, s.yearly.length);
     const feeDrag = s.stats.feesPaid / Math.max(1, avgPot * s.yearly.length);
@@ -901,8 +1034,8 @@
     return {
       mode: s.mode || 'story', year: s.year, age: s.age, netWorth: netWorth(s), peakNetWorth: peak,
       isaUsedThisYear: s.isaUsed, isaAllowance: UK.isaAllowance,
-      portfolioReturnSinceStart: vi.contributed > 0 ? vi.mine / vi.contributed - 1 : 0,
-      indexReturnSinceStart: vi.contributed > 0 ? vi.twin / vi.contributed - 1 : 0,
+      portfolioReturnSinceStart: vi.myReturn,
+      indexReturnSinceStart: vi.indexReturn,
       maxDrawdownHeld: s.stats.panicSells ? 0 : -maxDd,
       panicSells: s.stats.panicSells, heldCrashes: s.stats.heldCrashes, boughtDips: s.stats.boughtDips,
       holdingsCount: new Set(holdings).size, sectorsCount: sectors.size,
@@ -920,7 +1053,7 @@
   // Save / load
   // ---------------------------------------------------------------------------
   function serialise(s) { return JSON.stringify(s); }
-  function restore(json) { const s = JSON.parse(json); return s && s.v === 2 ? s : null; }
+  function restore(json) { const s = JSON.parse(json); if (!s || s.v !== 2) return null; useMarket(s); return s; }
 
   const api = {
     UK, ASSETS, money, pct, rand, randn, spend, receive, learn, addLog, buy, sell, rebalance, panicSell,
@@ -950,13 +1083,17 @@
     }
   };
 
-  const ENGINE = {
+  var ENGINE = {
     UK, ASSETS, SERIES, START_YEAR, LAST_YEAR, BIRTH_YEAR, MILESTONES,
     newGame, playYear, currentEvent, choose, trade, rebalance, panicSell,
     netWorth, wrapperValue, equityValue, invested, versusIndex, holdingValue, payslip, emergencyTarget, marketStats, chapterFor,
     listedStocks, stockPrice, stockAlive, stockStats, stockSeries, achievementStats, marketTr: (mi) => SERIES.tr[mi], HISTORY_MARKERS: [1974, 1987, 2000, 2008, 2020], STOCK_INDEX, displayName, scorecard, serialise, restore,
     money, pct, monthIndex, months: M.months, api,
-    hasStocks: () => !!(STOCKS && STOCKS.list && STOCKS.list.length)
+    hasStocks: () => STOCK_LIST.length > 0 || !!(STOCKS && STOCKS.list && STOCKS.list.length),
+    hasSandbox: () => !!SANDBOX, useMarket, sandboxView: (id) => (sbMarket ? sbMarket.view(id) : null),
+    sandboxAnalyse: (id) => (sbMarket && SANDBOX.analyse ? SANDBOX.analyse(sbMarket.view(id), sbMarket.economy()) : null),
+    sandboxExplain: (id) => (sbMarket ? sbMarket.explain(id) : null), isSandbox: () => !!M.sandbox,
+    STOCK_COUNT: STOCKS && STOCKS.list ? STOCKS.list.length : 0
   };
   root.BW_ENGINE = ENGINE;
   if (isNode) module.exports = ENGINE;

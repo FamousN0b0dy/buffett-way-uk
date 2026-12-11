@@ -69,5 +69,35 @@
     fig.classList.add(kind || 'talking');
   }
 
-  root.MrMoat = { svg, face, animate, MOODS };
+  // Player avatar for sandbox mode.
+  const SKIN = ['#F6D3B3', '#E8B48F', '#C68B62', '#8D5A3B', '#5C3A24'];
+  const HAIR = ['#2B1D14', '#6B4226', '#C48A3F', '#E7D3A1', '#B8B8B8', '#A23B2A'];
+  const SUIT = ['#23395B', '#2F5D3A', '#5E5242', '#7A3B12', '#1F1A14', '#6B2F5B'];
+  function avatar(o) {
+    o = Object.assign({ skin: 1, hair: 0, style: 'short', suit: 0, glasses: false, tie: true }, o || {});
+    const sk = SKIN[o.skin] || SKIN[1], hr = HAIR[o.hair] || HAIR[0], su = SUIT[o.suit] || SUIT[0];
+    const hairShapes = {
+      short: `<path d="M72 120 Q66 54 150 48 Q234 54 228 120 Q214 82 150 80 Q86 82 72 120 Z" fill="${hr}"/>`,
+      long: `<path d="M66 190 Q52 60 150 46 Q248 60 234 190 L214 190 Q220 96 150 84 Q80 96 86 190 Z" fill="${hr}"/>`,
+      curly: `<g fill="${hr}">${[80, 104, 128, 152, 176, 200, 222].map((x, i) => `<circle cx="${x}" cy="${i % 2 ? 66 : 76}" r="24"/>`).join('')}<circle cx="72" cy="110" r="18"/><circle cx="228" cy="110" r="18"/></g>`,
+      bun: `<path d="M72 120 Q66 58 150 52 Q234 58 228 120 Q214 86 150 84 Q86 86 72 120 Z" fill="${hr}"/><circle cx="150" cy="40" r="26" fill="${hr}"/>`,
+      bald: `<path d="M74 118 Q60 84 90 76 Q86 98 96 112 Z M226 118 Q240 84 210 76 Q214 98 204 112 Z" fill="${hr}"/>`
+    };
+    return `<svg class="moat avatar" viewBox="0 0 300 400" role="img" aria-label="Your character">
+      <g class="bob">
+        <path d="M54 400 Q58 262 150 238 Q242 262 246 400 Z" fill="${su}"/>
+        <path d="M120 244 L150 300 L180 244 Q150 236 120 244 Z" fill="#FFFFFF"/>
+        ${o.tie ? '<path d="M142 252 L158 252 L162 262 L156 330 L150 340 L144 330 L138 262 Z" fill="#9E2A1E"/>' : ''}
+        <ellipse cx="72" cy="142" rx="14" ry="20" fill="${sk}"/><ellipse cx="228" cy="142" rx="14" ry="20" fill="${sk}"/>
+        <ellipse cx="150" cy="140" rx="78" ry="84" fill="${sk}"/>
+        ${hairShapes[o.style] || hairShapes.short}
+        <path d="M102 108 Q120 100 138 106 M162 106 Q180 100 198 108" fill="none" stroke="${hr}" stroke-width="7" stroke-linecap="round"/>
+        <g class="eyes"><circle cx="120" cy="138" r="7" fill="#1F1A14"/><circle cx="180" cy="138" r="7" fill="#1F1A14"/><circle cx="123" cy="135" r="2.5" fill="#fff"/><circle cx="183" cy="135" r="2.5" fill="#fff"/></g>
+        ${o.glasses ? '<circle cx="120" cy="138" r="24" fill="none" stroke="#1F1A14" stroke-width="5"/><circle cx="180" cy="138" r="24" fill="none" stroke="#1F1A14" stroke-width="5"/><path d="M144 136 Q150 130 156 136" fill="none" stroke="#1F1A14" stroke-width="4"/>' : ''}
+        <ellipse cx="106" cy="170" rx="12" ry="8" fill="#EE9F8F" opacity=".55"/><ellipse cx="194" cy="170" rx="12" ry="8" fill="#EE9F8F" opacity=".55"/>
+        <path d="M126 186 Q150 206 174 186" fill="none" stroke="#5A2A1A" stroke-width="5" stroke-linecap="round"/>
+      </g></svg>`;
+  }
+
+  root.MrMoat = { svg, face, animate, avatar, MOODS, SKIN, HAIR, SUIT };
 })(typeof window !== 'undefined' ? window : globalThis);

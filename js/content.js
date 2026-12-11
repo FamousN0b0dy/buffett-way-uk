@@ -447,6 +447,11 @@
       body: ['You are 18. You were born in 1930, the same year as Warren Buffett, and you will live through the same 78 years of real market history he did, right up to today.', 'Each turn is one year. Set your plan, press Play the year, and deal with what life throws at you. Money is always shown in today’s pounds, and you play with today’s UK rules: ISAs, pensions and tax.', 'Your goal: reach high net worth, £1 million in today’s money, by investing patiently. Keep an eye on the line that shows what a plain index fund would have done with the same savings.'],
       guide: 'Hello! I’m Warren, your guide. Rule No. 1: never lose money. Rule No. 2: never forget rule No. 1.'
     },
+    sandboxIntro: {
+      title: 'Welcome to the sandbox',
+      body: ['It is 2027 and you are 25, with a job paying \u00a332,000 and \u00a35,000 in savings. The companies on the stock market here are invented, but their share prices follow their real business results: revenue, margins, returns on capital, debt and cash.', 'Read their annual reports the way Buffett would. Over a few years prices wander with the crowd\u2019s mood. Over decades they follow the fundamentals. You have 40 years.', 'The same UK rules apply: ISA, pension and tax. Your benchmark is the whole market\u2019s index, and the chart shows how you compare.'],
+      guide: 'In the short run the market is a voting machine, but in the long run it is a weighing machine. (Benjamin Graham, as Buffett often quotes him.)'
+    },
     path: {
       title: 'What next after school?',
       body: ['It is 1948. You have £1,500 saved from a paper round and a Saturday job.'],

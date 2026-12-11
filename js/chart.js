@@ -17,17 +17,18 @@
     opts = opts || {};
     const W = 760, H = 330, L = 48, R = 12, T = 16, B = 26;
     const months = E().months;
-    const m0 = E().monthIndex(E().START_YEAR, 0), m1 = months.length - 1;
+    const m0 = E().monthIndex(E().START_YEAR, 0), m1 = E().monthIndex(E().LAST_YEAR, 11);
     const x = (m) => L + (m - m0) / (m1 - m0) * (W - L - R);
     const lo = 1e3, hi = Math.max(1e7, ...s.history.map((h) => Math.max(h.inv, h.twin, h.nw))) * 1.2;
     const y = (v) => { const c = Math.max(lo, v); return T + (1 - (Math.log10(c) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo))) * (H - T - B); };
     let g = '';
     for (let v = 1e3; v <= hi; v *= 10) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#D8CBAE"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${short(v)}</text>`;
     let xl = '';
-    for (let yr = 1950; yr <= 2020; yr += 10) { const m = E().monthIndex(yr, 0); xl += `<text x="${x(m)}" y="${H - 8}" text-anchor="middle">${yr}</text>`; }
+    const y0 = E().START_YEAR, y1 = E().LAST_YEAR;
+    for (let yr = Math.ceil(y0 / 10) * 10; yr <= y1; yr += 10) { const m = E().monthIndex(yr, 0); xl += `<text x="${x(m)}" y="${H - 8}" text-anchor="middle">${yr}</text>`; }
     // Crash markers that have already happened.
     let marks = '';
-    for (const yr of E().HISTORY_MARKERS) {
+    for (const yr of (E().isSandbox() ? [] : E().HISTORY_MARKERS)) {
       const m = E().monthIndex(yr, 0);
       if (m > s.mi) continue;
       marks += `<line x1="${x(m)}" x2="${x(m)}" y1="${T}" y2="${H - B}" stroke="#9E2A1E" stroke-dasharray="2 3" opacity=".6"/><text x="${x(m) + 3}" y="${T + 10}" fill="#9E2A1E">${yr}</text>`;
