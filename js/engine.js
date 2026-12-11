@@ -1036,7 +1036,7 @@
       isaUsedThisYear: s.isaUsed, isaAllowance: UK.isaAllowance,
       portfolioReturnSinceStart: vi.myReturn,
       indexReturnSinceStart: vi.indexReturn,
-      maxDrawdownHeld: s.stats.panicSells ? 0 : -maxDd,
+      maxDrawdownHeld: -maxDd,
       panicSells: s.stats.panicSells, heldCrashes: s.stats.heldCrashes, boughtDips: s.stats.boughtDips,
       holdingsCount: new Set(holdings).size, sectorsCount: sectors.size,
       feesPaidTotal: s.stats.feesPaid, avgFeePct: inv > 1 ? weightedFee / inv * 100 : 0, taxPaidTotal: s.stats.taxPaid,
