@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achievements preview</title>
+<link rel="stylesheet" href="../css/achievements.css">
+<style>
+  body { margin: 0; padding: 1.5rem; background: #f3efe6; font-family: system-ui, sans-serif; }
+  h1 { font-family: Georgia, serif; margin: 0 0 .25rem; }
+  .controls { margin: .5rem 0 1rem; }
+</style>
+</head>
+<body>
+<h1>Achievements</h1>
+<p id="summary"></p>
+<div class="controls">
+  <label><input type="checkbox" id="showLocked"> Show as locked</label>
+  <select id="mode"><option value="story">Story mode</option><option value="sandbox">Sandbox mode</option></select>
+  <button id="toast">Show a sample unlock toast</button>
+</div>
+<div id="gallery" class="ach-gallery"></div>
+<script src="../js/achievements.js"></script>
+<script>
+  var BA = window.BuffettAchievements;
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  // Sample stats so some progress bars show partly filled.
+  var sample = { netWorth: 420000, isaValue: 260000, pensionValue: 120000, giaValue: 0, emergencyMonths: 4,
+    lessonsLearned: ['a', 'b', 'c', 'd'], quizRight: 8, quizTotal: 9, heldCrashes: 1, panicSells: 0,
+    portfolioReturnSinceStart: 0.6, companiesResearched: 7, totalBuys: 6, buysWithoutResearch: 0 };
+  var memo = { yearsInvested: 14, isaMaxedStreak: 2, lowFeeStreak: 6, peakNetWorth: 450000, firstInvestAge: null,
+    isaMaxedYears: 3, hadDebt: false, comebacks: 0, erasHeldThrough: [], eraStart: {}, lastYear: 1970 };
+  function mode() { return document.getElementById('mode').value; }
+  function render() {
+    var locked = document.getElementById('showLocked').checked;
+    var html = '', last = '';
+    BA.forMode(mode()).forEach(function (a) {
+      if (a.category !== last) { last = a.category; html += '<h3 class="ach-category">' + esc(BA.categories[a.category]) + '</h3>'; }
+      var tier = BA.tiers[a.tier];
+      var hide = locked && a.secret;
+      var p = locked ? BA.progress(a.id, sample, memo) : null;
+      html += '<div class="ach-card' + (locked ? ' ach-locked' : '') + '">' + BA.iconSVG(a, { size: 56, locked: locked }) +
+        '<div><div class="ach-meta" style="color:' + tier.colour + '">' + tier.label + (tier.points ? ' · ' + tier.points + ' pts' : '') + '</div>' +
+        '<h4>' + esc(hide ? 'Secret achievement' : a.name) + '</h4>' +
+        '<p>' + esc(locked ? a.hint : a.description) + '</p>' +
+        (!locked ? '<p class="ach-lesson">' + esc(a.lesson) + '</p>' : '') +
+        (p !== null ? '<div class="ach-bar"><span style="width:' + Math.round(p * 100) + '%"></span></div>' : '') +
+        '</div></div>';
+    });
+    document.getElementById('gallery').innerHTML = html;
+    var pts = BA.forMode(mode()).reduce(function (t, a) { return t + a.points; }, 0);
+    document.getElementById('summary').textContent = BA.forMode(mode()).length + ' achievements, ' + pts + ' points available.';
+  }
+  function toast(a) {
+    var el = document.createElement('div');
+    el.className = 'ach-toast';
+    el.style.setProperty('--ach-tier', BA.tiers[a.tier].colour);
+    el.innerHTML = BA.iconSVG(a, { size: 52 }) + '<div><small>Achievement unlocked</small><strong>' + esc(a.name) + '</strong>' + esc(a.description) + '</div>';
+    document.body.appendChild(el);
+    setTimeout(function () { el.classList.add('ach-leaving'); setTimeout(function () { el.remove(); }, 400); }, 4000);
+  }
+  document.getElementById('showLocked').onchange = render;
+  document.getElementById('mode').onchange = render;
+  document.getElementById('toast').onclick = function () { toast(BA.byId('diamond_grip')); };
+  render();
+</script>
+</body>
+</html>

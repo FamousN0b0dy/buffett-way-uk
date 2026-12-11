@@ -1,0 +1,33 @@
+/* Achievements: unlock toast and gallery. Pairs with js/achievements.js. */
+.ach-toast {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 1000;
+  display: flex; gap: .8rem; align-items: center; max-width: 22rem;
+  padding: .75rem 1rem; border-radius: 14px;
+  background: #fffaf0; color: #2b2a28; border: 2px solid var(--ach-tier, #d1a21a);
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+  font: 500 .95rem/1.35 system-ui, sans-serif;
+  animation: ach-pop .45s cubic-bezier(.2,1.4,.4,1) both;
+}
+.ach-toast.ach-leaving { animation: ach-out .35s ease-in both; }
+.ach-toast .ach-icon { flex: none; }
+.ach-toast small { display: block; text-transform: uppercase; letter-spacing: .06em; font-size: .7rem; color: var(--ach-tier, #8a6d00); font-weight: 700; }
+.ach-toast strong { display: block; font-size: 1.05rem; }
+@keyframes ach-pop { from { transform: translateY(30px) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ach-out { to { transform: translateY(20px); opacity: 0; } }
+
+.ach-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .75rem; }
+.ach-category { grid-column: 1 / -1; margin: 1rem 0 0; font: 700 1.1rem/1.2 Georgia, serif; color: #2b2a28; }
+.ach-card {
+  display: flex; gap: .75rem; align-items: flex-start; padding: .75rem;
+  background: #fffdf8; border: 1px solid #e6e0d2; border-radius: 12px;
+  font: .9rem/1.35 system-ui, sans-serif; color: #2b2a28;
+}
+.ach-card.ach-locked { background: #f6f4ef; color: #6f6a61; }
+.ach-card .ach-icon { flex: none; }
+.ach-card h4 { margin: 0 0 .2rem; font-size: 1rem; }
+.ach-card p { margin: 0; }
+.ach-card .ach-meta { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; margin-bottom: .2rem; }
+.ach-card .ach-lesson { margin-top: .35rem; font-style: italic; color: #5c574e; }
+.ach-bar { height: 6px; margin-top: .45rem; background: #e3ded3; border-radius: 3px; overflow: hidden; }
+.ach-bar > span { display: block; height: 100%; background: #6aa56b; }
+@media (prefers-reduced-motion: reduce) { .ach-toast, .ach-toast.ach-leaving { animation: none; } }
