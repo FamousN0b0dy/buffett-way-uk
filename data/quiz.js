@@ -17,6 +17,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch01-q01",
           "topic": "buffett-life",
+          "lesson": null,
           "difficulty": 1,
           "uk": false,
           "question": "Where was Warren Buffett born in 1930?",
@@ -32,6 +33,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch01-q02",
           "topic": "buffett-life",
+          "lesson": "margin-and-profit",
           "difficulty": 1,
           "uk": false,
           "question": "As a boy, Buffett bought six-packs of Coca-Cola and sold the bottles one by one. What was he learning?",
@@ -47,9 +49,10 @@ window.QUIZ_BANK = {
         {
           "id": "ch01-q03",
           "topic": "buffett-life",
+          "lesson": "patience-anchoring",
           "difficulty": 2,
           "uk": false,
-          "question": "At 11 Buffett bought three shares of Cities Service at $38, sold them at $40, then watched them climb to about $200. What lesson did he take?",
+          "question": "At 11 or 12 Buffett bought three shares of Cities Service at $38, sold them at $40, then watched them climb to about $200. What lesson did he take?",
           "choices": [
             "Prices that rise must soon fall",
             "Never buy shares in oil companies",
@@ -62,6 +65,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch01-q04",
           "topic": "buffett-life",
+          "lesson": "patience-anchoring",
           "difficulty": 2,
           "uk": false,
           "question": "When Cities Service fell from $38 to about $27 after Buffett bought, what was his second lesson?",
@@ -77,6 +81,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch01-q05",
           "topic": "compounding",
+          "lesson": "the-snowball",
           "difficulty": 1,
           "uk": false,
           "question": "What does 'compounding' mean for an investor?",
@@ -92,6 +97,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch01-q06",
           "topic": "compounding",
+          "lesson": "the-snowball",
           "difficulty": 2,
           "uk": false,
           "question": "Using the 'rule of 72', roughly how long does money take to double at 8% a year?",
@@ -107,6 +113,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch01-q07",
           "topic": "compounding",
+          "lesson": "the-snowball",
           "difficulty": 2,
           "uk": false,
           "question": "Buffett compared wealth to a snowball. What did he say you need?",
@@ -122,6 +129,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch01-q08",
           "topic": "uk-accounts",
+          "lesson": "tax-wrappers",
           "difficulty": 1,
           "uk": true,
           "question": "In the UK, which account lets a child's investments grow free of tax until they turn 18?",
@@ -149,6 +157,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch02-q01",
           "topic": "buffett-life",
+          "lesson": "earn-save-tax",
           "difficulty": 1,
           "uk": false,
           "question": "How did teenage Buffett earn much of his early savings?",
@@ -164,6 +173,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch02-q02",
           "topic": "buffett-life",
+          "lesson": "productive-assets",
           "difficulty": 2,
           "uk": false,
           "question": "In high school Buffett and a friend placed second-hand pinball machines in barber shops. Why was that a good business?",
@@ -179,6 +189,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch02-q03",
           "topic": "buffett-life",
+          "lesson": "earn-save-tax",
           "difficulty": 2,
           "uk": false,
           "question": "Buffett filed his first tax return at 13. What did that show about his attitude to money?",
@@ -194,6 +205,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch02-q04",
           "topic": "value-investing",
+          "lesson": "mr-market",
           "difficulty": 2,
           "uk": false,
           "question": "At 19 Buffett read a book he called 'by far the best book about investing ever written'. Which one?",
@@ -209,6 +221,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch02-q05",
           "topic": "value-investing",
+          "lesson": "productive-assets",
           "difficulty": 1,
           "uk": false,
           "question": "What is the core idea of owning a share?",
@@ -224,6 +237,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch02-q06",
           "topic": "saving",
+          "lesson": "earn-save-tax",
           "difficulty": 1,
           "uk": false,
           "question": "Young Buffett saved most of what he earned rather than spending it. Why does saving early matter so much?",
@@ -239,6 +253,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch02-q07",
           "topic": "uk-tax",
+          "lesson": "earn-save-tax",
           "difficulty": 1,
           "uk": true,
           "question": "In 2026/27, how much can most people earn in the UK before paying any income tax?",
@@ -254,6 +269,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch02-q08",
           "topic": "uk-accounts",
+          "lesson": "tax-wrappers",
           "difficulty": 2,
           "uk": true,
           "question": "Which UK account is designed for 18 to 39 year olds saving for a first home or retirement, with a 25% government bonus?",
@@ -281,6 +297,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch03-q01",
           "topic": "buffett-life",
+          "lesson": null,
           "difficulty": 1,
           "uk": false,
           "question": "After Harvard Business School turned him down, where did Buffett study in 1950?",
@@ -296,6 +313,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch03-q02",
           "topic": "value-investing",
+          "lesson": "mr-market",
           "difficulty": 2,
           "uk": false,
           "question": "Graham's 'Mr Market' is a moody business partner who offers you a price every day. What should you do?",
@@ -311,6 +329,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch03-q03",
           "topic": "value-investing",
+          "lesson": "margin-of-safety",
           "difficulty": 2,
           "uk": false,
           "question": "What does 'margin of safety' mean?",
@@ -326,6 +345,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch03-q04",
           "topic": "buffett-life",
+          "lesson": "do-your-homework",
           "difficulty": 2,
           "uk": false,
           "question": "On a Saturday in 1951, Buffett knocked on GEICO's door and a vice-president spent hours explaining insurance to him. What did Buffett do next?",
@@ -341,6 +361,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch03-q05",
           "topic": "value-investing",
+          "lesson": "margin-of-safety",
           "difficulty": 1,
           "uk": false,
           "question": "Buffett's 'Rule No. 1' is 'never lose money'. What is Rule No. 2?",
@@ -356,6 +377,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch03-q06",
           "topic": "risk",
+          "lesson": "margin-of-safety",
           "difficulty": 2,
           "uk": false,
           "question": "If an investment falls by 50%, what gain do you need to get back to where you started?",
@@ -371,6 +393,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch03-q07",
           "topic": "uk-tax",
+          "lesson": "tax-wrappers",
           "difficulty": 2,
           "uk": true,
           "question": "In 2026/27, how much in dividends can you receive outside an ISA or pension before paying dividend tax?",
@@ -386,6 +409,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch03-q08",
           "topic": "uk-accounts",
+          "lesson": "tax-wrappers",
           "difficulty": 1,
           "uk": true,
           "question": "How much can an adult put into ISAs in total in the 2026/27 tax year?",
@@ -413,6 +437,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch04-q01",
           "topic": "buffett-life",
+          "lesson": "fees-matter",
           "difficulty": 2,
           "uk": false,
           "question": "When Buffett started his partnership in 1956, how did he charge his partners?",
@@ -428,6 +453,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch04-q02",
           "topic": "value-investing",
+          "lesson": "quality-over-cheapness",
           "difficulty": 2,
           "uk": false,
           "question": "What did Buffett mean by a 'cigar butt' investment?",
@@ -443,6 +469,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch04-q03",
           "topic": "research",
+          "lesson": "temporary-vs-permanent",
           "difficulty": 2,
           "uk": false,
           "question": "During the 1963 'salad oil scandal', American Express shares crashed. How did Buffett check whether the business was still healthy?",
@@ -458,6 +485,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch04-q04",
           "topic": "buffett-life",
+          "lesson": "ignore-the-crowd",
           "difficulty": 2,
           "uk": false,
           "question": "Why did Buffett close his partnership in 1969, even though it was doing very well?",
@@ -473,6 +501,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch04-q05",
           "topic": "compounding",
+          "lesson": "compounding-engine",
           "difficulty": 2,
           "uk": false,
           "question": "The partnership grew around 30% a year before fees while the Dow grew under 10%. Why is that gap so huge over 13 years?",
@@ -488,6 +517,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch04-q06",
           "topic": "fees",
+          "lesson": "fees-matter",
           "difficulty": 2,
           "uk": true,
           "question": "A UK fund charges 1.5% a year instead of a 0.1% index tracker. Over decades, what does the extra fee do?",
@@ -503,6 +533,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch04-q07",
           "topic": "uk-tax",
+          "lesson": "tax-wrappers",
           "difficulty": 2,
           "uk": true,
           "question": "In 2026/27, how much profit from selling shares outside an ISA or pension can you make each year before paying Capital Gains Tax?",
@@ -518,6 +549,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch04-q08",
           "topic": "uk-accounts",
+          "lesson": "tax-wrappers",
           "difficulty": 1,
           "uk": true,
           "question": "Why do long-term UK investors usually fill a Stocks and Shares ISA before investing in a normal account?",
@@ -545,6 +577,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch05-q01",
           "topic": "buffett-life",
+          "lesson": "avoid-bad-businesses",
           "difficulty": 2,
           "uk": false,
           "question": "Buffett later called buying Berkshire Hathaway, a failing textile mill, one of his biggest mistakes. Why?",
@@ -560,6 +593,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch05-q02",
           "topic": "insurance",
+          "lesson": "compounding-engine",
           "difficulty": 3,
           "uk": false,
           "question": "Why did Buffett love buying insurance companies, starting with National Indemnity in 1967?",
@@ -575,6 +609,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch05-q03",
           "topic": "moats",
+          "lesson": "moat-pricing-power",
           "difficulty": 2,
           "uk": false,
           "question": "What did See's Candies (bought in 1972) teach Buffett?",
@@ -590,6 +625,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch05-q04",
           "topic": "value-investing",
+          "lesson": "quality-over-cheapness",
           "difficulty": 2,
           "uk": false,
           "question": "Complete Buffett's famous line: 'It's far better to buy a wonderful company at a fair price than...'",
@@ -605,6 +641,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch05-q05",
           "topic": "buffett-life",
+          "lesson": "circle-of-competence",
           "difficulty": 1,
           "uk": false,
           "question": "Who became Buffett's lifelong business partner and vice-chairman of Berkshire?",
@@ -620,6 +657,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch05-q06",
           "topic": "value-investing",
+          "lesson": "compounding-engine",
           "difficulty": 2,
           "uk": false,
           "question": "What is 'return on capital' and why did Buffett care about it?",
@@ -635,6 +673,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch05-q07",
           "topic": "uk-pension",
+          "lesson": "tax-wrappers",
           "difficulty": 2,
           "uk": true,
           "question": "A basic-rate taxpayer pays £80 into a SIPP. How much ends up in the pension?",
@@ -650,6 +689,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch05-q08",
           "topic": "uk-pension",
+          "lesson": "tax-wrappers",
           "difficulty": 2,
           "uk": true,
           "question": "In 2026/27, what is the standard annual allowance for tax-relieved pension contributions?",
@@ -677,6 +717,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch06-q01",
           "topic": "temperament",
+          "lesson": "buy-the-fear",
           "difficulty": 1,
           "uk": false,
           "question": "Complete Buffett's famous advice: 'Be fearful when others are greedy, and...'",
@@ -692,6 +733,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch06-q02",
           "topic": "temperament",
+          "lesson": "buy-the-fear",
           "difficulty": 2,
           "uk": false,
           "question": "In the 1974 crash Buffett said he felt 'like an oversexed guy in a harem'. What did he mean?",
@@ -707,6 +749,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch06-q03",
           "topic": "buffett-life",
+          "lesson": "buy-the-fear",
           "difficulty": 2,
           "uk": false,
           "question": "Why did Buffett buy shares in The Washington Post in 1973?",
@@ -722,6 +765,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch06-q04",
           "topic": "buffett-life",
+          "lesson": "management-matters",
           "difficulty": 3,
           "uk": false,
           "question": "GEICO was close to collapse in 1976. What did Buffett do?",
@@ -737,6 +781,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch06-q05",
           "topic": "temperament",
+          "lesson": "volatility-not-risk",
           "difficulty": 2,
           "uk": false,
           "question": "Over the long run, what has usually happened after big UK and US stock market crashes?",
@@ -752,6 +797,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch06-q06",
           "topic": "diversification",
+          "lesson": "global-diversification",
           "difficulty": 2,
           "uk": false,
           "question": "Why is a broad index fund less risky than holding one or two shares?",
@@ -767,6 +813,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch06-q07",
           "topic": "uk-protection",
+          "lesson": "trust-and-low-costs",
           "difficulty": 3,
           "uk": true,
           "question": "If a UK-regulated investment platform goes bust and your assets are missing, how much does the FSCS cover?",
@@ -782,6 +829,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch06-q08",
           "topic": "uk-accounts",
+          "lesson": "tax-wrappers",
           "difficulty": 2,
           "uk": true,
           "question": "Prices are falling and you have cash. Which is usually the most tax-efficient place to buy long-term investments first in the UK?",
@@ -809,6 +857,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch07-q01",
           "topic": "moats",
+          "lesson": "moat-pricing-power",
           "difficulty": 1,
           "uk": false,
           "question": "What does Buffett mean by an economic 'moat'?",
@@ -824,6 +873,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch07-q02",
           "topic": "moats",
+          "lesson": "buy-and-hold",
           "difficulty": 2,
           "uk": false,
           "question": "Buffett began buying Coca-Cola in 1988. What did he see in it?",
@@ -839,6 +889,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch07-q03",
           "topic": "temperament",
+          "lesson": "buy-and-hold",
           "difficulty": 2,
           "uk": false,
           "question": "Buffett said 'Our favourite holding period is...'",
@@ -854,6 +905,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch07-q04",
           "topic": "buffett-life",
+          "lesson": "trust-and-low-costs",
           "difficulty": 2,
           "uk": false,
           "question": "Mrs Rose Blumkin built Nebraska Furniture Mart from $500. How did Buffett buy it in 1983?",
@@ -869,6 +921,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch07-q05",
           "topic": "temperament",
+          "lesson": "volatility-not-risk",
           "difficulty": 2,
           "uk": false,
           "question": "On 19 October 1987, US shares fell about 22% in a single day. What is the Buffett-style response?",
@@ -884,6 +937,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch07-q06",
           "topic": "ethics",
+          "lesson": "integrity-and-scams",
           "difficulty": 2,
           "uk": false,
           "question": "When Buffett stepped in to run Salomon Brothers after a 1991 scandal, he told staff they could lose money but not what?",
@@ -899,6 +953,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch07-q07",
           "topic": "uk-tax",
+          "lesson": "tax-wrappers",
           "difficulty": 3,
           "uk": true,
           "question": "Outside an ISA, a UK higher-rate taxpayer gets £2,500 of dividends in 2026/27. Roughly how much dividend tax is due?",
@@ -914,6 +969,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch07-q08",
           "topic": "uk-costs",
+          "lesson": "trust-and-low-costs",
           "difficulty": 3,
           "uk": true,
           "question": "When you buy shares in an individual UK company, what extra tax is usually charged on the purchase?",
@@ -941,6 +997,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch08-q01",
           "topic": "circle-of-competence",
+          "lesson": "circle-of-competence",
           "difficulty": 1,
           "uk": false,
           "question": "What is Buffett's 'circle of competence'?",
@@ -956,6 +1013,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch08-q02",
           "topic": "buffett-life",
+          "lesson": "ignore-hype",
           "difficulty": 2,
           "uk": false,
           "question": "In late 1999 a magazine asked 'What's wrong, Warren?' because he avoided tech shares. What happened next?",
@@ -971,6 +1029,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch08-q03",
           "topic": "speculation",
+          "lesson": "ignore-hype",
           "difficulty": 2,
           "uk": false,
           "question": "What is the main difference between investing and speculating?",
@@ -986,6 +1045,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch08-q04",
           "topic": "valuation",
+          "lesson": "ignore-hype",
           "difficulty": 2,
           "uk": false,
           "question": "A company has no profits and a huge share price based only on excitement. What should a Buffett-style investor ask?",
@@ -1001,6 +1061,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch08-q05",
           "topic": "temperament",
+          "lesson": "avoid-leverage",
           "difficulty": 2,
           "uk": false,
           "question": "Buffett said that only when the tide goes out do you discover who's been swimming naked. What does that mean?",
@@ -1016,6 +1077,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch08-q06",
           "topic": "diversification",
+          "lesson": "global-diversification",
           "difficulty": 2,
           "uk": true,
           "question": "A UK investor puts everything into one exciting tech fund in a boom. What's the main danger?",
@@ -1031,6 +1093,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch08-q07",
           "topic": "uk-accounts",
+          "lesson": "tax-wrappers",
           "difficulty": 2,
           "uk": true,
           "question": "Your ISA is worth less after a crash. Can you claim the loss against Capital Gains Tax on other investments?",
@@ -1046,6 +1109,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch08-q08",
           "topic": "uk-tax",
+          "lesson": "patience-and-tax",
           "difficulty": 3,
           "uk": true,
           "question": "Outside an ISA you sell shares and rebuy the same shares the next day to use your CGT allowance. What does UK tax law do?",
@@ -1073,6 +1137,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch09-q01",
           "topic": "risk",
+          "lesson": "avoid-leverage",
           "difficulty": 2,
           "uk": false,
           "question": "In 2002 Buffett called a kind of complex financial contract 'financial weapons of mass destruction'. What were they?",
@@ -1088,6 +1153,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch09-q02",
           "topic": "buffett-life",
+          "lesson": "buy-the-fear",
           "difficulty": 2,
           "uk": false,
           "question": "In October 2008, as markets panicked, Buffett wrote a newspaper article titled what?",
@@ -1103,6 +1169,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch09-q03",
           "topic": "buffett-life",
+          "lesson": "buy-the-fear",
           "difficulty": 3,
           "uk": false,
           "question": "In September 2008 Berkshire invested $5 billion in Goldman Sachs. How was the deal structured?",
@@ -1118,6 +1185,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch09-q04",
           "topic": "buffett-life",
+          "lesson": "long-term-optimism",
           "difficulty": 2,
           "uk": false,
           "question": "In 2009 Berkshire bought the whole of BNSF. What kind of business is it?",
@@ -1133,6 +1201,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch09-q05",
           "topic": "risk",
+          "lesson": "avoid-leverage",
           "difficulty": 2,
           "uk": false,
           "question": "Why does Buffett avoid using much borrowed money to invest?",
@@ -1148,6 +1217,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch09-q06",
           "topic": "valuation",
+          "lesson": "price-matters",
           "difficulty": 2,
           "uk": false,
           "question": "'Price is what you pay; value is what you get.' What's the lesson?",
@@ -1163,6 +1233,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch09-q07",
           "topic": "emergency-fund",
+          "lesson": "emergency-fund",
           "difficulty": 2,
           "uk": true,
           "question": "Before investing in shares, why do UK guides suggest an emergency fund in an easy-access savings account?",
@@ -1178,6 +1249,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch09-q08",
           "topic": "uk-protection",
+          "lesson": "emergency-fund",
           "difficulty": 2,
           "uk": true,
           "question": "Since December 2025, how much of your cash is protected per person per banking licence if a UK bank fails?",
@@ -1205,6 +1277,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch10-q01",
           "topic": "index-funds",
+          "lesson": "fees-matter",
           "difficulty": 2,
           "uk": false,
           "question": "In 2008 Buffett bet $1 million that an S&P 500 index fund would beat a selection of hedge funds over 10 years. Who won?",
@@ -1215,11 +1288,12 @@ window.QUIZ_BANK = {
             "The hedge funds"
           ],
           "answer": 0,
-          "explanation": "The index fund returned about 7.1% a year against roughly 2.2% for the hedge funds. High fees were the main reason."
+          "explanation": "Over the full ten years the index fund gained about 126% (roughly 8.5% a year), far ahead of the hedge funds, which averaged around 3% a year. High fees were the main reason."
         },
         {
           "id": "ch10-q02",
           "topic": "index-funds",
+          "lesson": "simple-allocation",
           "difficulty": 2,
           "uk": false,
           "question": "In his 2013 letter Buffett described instructions for money left for his wife. What did he suggest?",
@@ -1235,6 +1309,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch10-q03",
           "topic": "index-funds",
+          "lesson": "index-funds",
           "difficulty": 1,
           "uk": false,
           "question": "What does an index fund do?",
@@ -1250,6 +1325,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch10-q04",
           "topic": "buffett-life",
+          "lesson": "purpose-of-wealth",
           "difficulty": 1,
           "uk": false,
           "question": "What is the Giving Pledge, launched by Buffett and Bill and Melinda Gates in 2010?",
@@ -1265,6 +1341,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch10-q05",
           "topic": "diversification",
+          "lesson": "global-diversification",
           "difficulty": 2,
           "uk": true,
           "question": "A UK investor wants to follow Buffett's advice but invest globally. What's a sensible core holding?",
@@ -1280,6 +1357,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch10-q06",
           "topic": "fees",
+          "lesson": "fees-matter",
           "difficulty": 2,
           "uk": true,
           "question": "What does an 'ongoing charges figure' (OCF) of 0.12% on a UK fund mean?",
@@ -1295,6 +1373,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch10-q07",
           "topic": "pound-cost-averaging",
+          "lesson": "index-funds",
           "difficulty": 2,
           "uk": true,
           "question": "You invest £200 into a global index fund every month through your ISA. What's this called and why does it help?",
@@ -1310,6 +1389,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch10-q08",
           "topic": "uk-pension",
+          "lesson": "tax-wrappers",
           "difficulty": 2,
           "uk": true,
           "question": "Why can a workplace pension be the best 'investment' many UK workers make?",
@@ -1337,6 +1417,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch11-q01",
           "topic": "buffett-life",
+          "lesson": "keep-learning",
           "difficulty": 2,
           "uk": false,
           "question": "Which technology company became one of Berkshire's largest holdings after Buffett began buying in 2016?",
@@ -1352,6 +1433,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch11-q02",
           "topic": "buffett-life",
+          "lesson": "diversify-and-adapt",
           "difficulty": 2,
           "uk": false,
           "question": "In 2020 Berkshire announced stakes in five big companies in which country?",
@@ -1367,6 +1449,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch11-q03",
           "topic": "buffett-life",
+          "lesson": "legacy-planning",
           "difficulty": 1,
           "uk": false,
           "question": "In May 2025 Buffett announced he would step down as Berkshire's chief executive at the end of the year. Who succeeded him?",
@@ -1382,6 +1465,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch11-q04",
           "topic": "compounding",
+          "lesson": "the-snowball",
           "difficulty": 2,
           "uk": false,
           "question": "Most of Buffett's fortune was made after a certain point in his life. When?",
@@ -1397,6 +1481,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch11-q05",
           "topic": "compounding",
+          "lesson": "the-snowball",
           "difficulty": 3,
           "uk": false,
           "question": "From 1965 to 2024, Berkshire shares compounded at about 20% a year versus about 10% for the S&P 500 with dividends. Roughly how did total gains compare?",
@@ -1412,6 +1497,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch11-q06",
           "topic": "temperament",
+          "lesson": "patience-and-tax",
           "difficulty": 2,
           "uk": false,
           "question": "Why did Berkshire hold an unusually large pile of cash in 2024 and 2025?",
@@ -1427,6 +1513,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch11-q07",
           "topic": "uk-pension",
+          "lesson": "legacy-planning",
           "difficulty": 3,
           "uk": true,
           "question": "From 6 April 2028, what is the earliest age most people can take money from a private pension in the UK?",
@@ -1442,6 +1529,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch11-q08",
           "topic": "uk-pension",
+          "lesson": "legacy-planning",
           "difficulty": 3,
           "uk": true,
           "question": "How much can you usually take tax-free from your pensions in total, under the lump sum allowance?",

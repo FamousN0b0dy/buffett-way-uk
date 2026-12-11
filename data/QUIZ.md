@@ -19,6 +19,7 @@ window.QUIZ_BANK = {
         {
           "id": "ch01-q01",
           "topic": "compounding",
+          "lesson": "the-snowball",
           "difficulty": 1,
           "uk": false,
           "question": "…",
@@ -34,6 +35,7 @@ window.QUIZ_BANK = {
 
 - The game asks a chapter's questions when the player reaches its `years`.
 - `answer` is the 0-based index into `choices`.
+- `lesson` is the lesson key from the Lesson index in `docs/lesson-script.md` (or null), so the game can link a question to its story beat.
 - `difficulty` is 1 (easy) to 3 (hard).
 - `uk: true` marks questions about UK accounts, tax or rules. Review these each April when allowances change.
 - Chapter ids match the lesson script (`data/story/chapters.js`).
