@@ -36,6 +36,25 @@ for (const [n, line] of lines.entries()) {
     const ym = d.toISOString().slice(0, 7);
     if (adj[i] != null && adj[i] > 0) byMonth.set(ym, { a: adj[i], c: close[i] });
   });
+  // Yahoo's monthly bars often start in 1985; daily bars go back to 1962.
+  // Fill the earlier years from daily data (last close of each month).
+  const firstMonthly = [...byMonth.keys()].sort()[0];
+  if (firstMonthly > '1962-02') {
+    const until = Math.floor(Date.UTC(Number(firstMonthly.slice(0, 4)), Number(firstMonthly.slice(5)) - 1, 1) / 1000);
+    try {
+      const dj = get(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?period1=-283996800&period2=${until}&interval=1d&events=div`);
+      const dr = dj.chart && dj.chart.result && dj.chart.result[0];
+      if (dr && dr.timestamp) {
+        const da = dr.indicators.adjclose[0].adjclose, dc = dr.indicators.quote[0].close;
+        dr.timestamp.forEach((t, i) => {
+          const ym = new Date(t * 1000 + 12 * 3600 * 1000).toISOString().slice(0, 7);
+          if (ym < firstMonthly && da[i] != null && da[i] > 0) byMonth.set(ym, { a: da[i], c: dc[i] });
+        });
+        r.events = r.events || {};
+        r.events.dividends = Object.assign({}, (dr.events && dr.events.dividends) || {}, r.events.dividends || {});
+      }
+    } catch (e) { /* keep the monthly data only */ }
+  }
   const months = [...byMonth.keys()].sort();
   if (months.length < 24) { failed.push(ticker); continue; }
   // Fill any gaps by carrying the last price forward.

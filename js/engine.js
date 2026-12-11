@@ -143,6 +143,48 @@
     const k = mi - st.startIndex;
     return k >= 0 && k < st.p.length;
   }
+  // Research numbers for one share, using only data up to month mi.
+  function stockStats(id, mi) {
+    const st = STOCK_INDEX[id];
+    if (!st || !stockAlive(id, mi)) return null;
+    const first = Math.max(st.startIndex, 0);
+    const p = (k) => stockPrice(id, k);
+    const ret = (months) => { const a = mi - months; return a >= first ? p(mi) / p(a) - 1 : null; };
+    const ann = (months) => { const r = ret(months); return r == null ? null : Math.pow(1 + r, 12 / months) - 1; };
+    const life = mi - first;
+    const sinceAnn = life >= 12 ? Math.pow(p(mi) / p(first), 12 / life) - 1 : null;
+    // Volatility, beta and drawdown over the last 5 years (or since listing).
+    const from = Math.max(first + 1, mi - 59);
+    const rs = [], ms = [];
+    for (let k = from; k <= mi; k++) { rs.push(Math.log(p(k) / p(k - 1))); ms.push(Math.log(SERIES.tr[k] / SERIES.tr[k - 1])); }
+    const mean = (a) => a.reduce((x, y) => x + y, 0) / (a.length || 1);
+    const mr = mean(rs), mm = mean(ms);
+    let v = 0, cov = 0, vm = 0;
+    for (let i = 0; i < rs.length; i++) { v += (rs[i] - mr) ** 2; cov += (rs[i] - mr) * (ms[i] - mm); vm += (ms[i] - mm) ** 2; }
+    const vol = rs.length > 2 ? Math.sqrt(v / (rs.length - 1) * 12) : null;
+    const beta = vm > 0 ? cov / vm : null;
+    let peak = 0, dd = 0;
+    for (let k = first; k <= mi; k++) { peak = Math.max(peak, p(k)); dd = Math.min(dd, p(k) / peak - 1); }
+    const year = Number(M.months[mi].slice(0, 4));
+    const dy = st.dy[year - 1] != null ? st.dy[year - 1] : null;
+    const divYears = Object.keys(st.dy).map(Number).filter((y) => y < year);
+    let divStreak = 0;
+    for (let y = year - 1; st.dy[y] != null; y--) divStreak++;
+    const mkt5 = mi - 60 >= first ? SERIES.tr[mi] / SERIES.tr[mi - 60] - 1 : null;
+    return {
+      id, name: st.name, sector: st.sector, desc: st.desc, listed: st.start, region: st.cur === 'GBp' || st.cur === 'GBP' ? 'UK' : 'US',
+      r1: ret(12), r5: ann(60), r10: ann(120), sinceAnn, vol, beta, maxDrawdown: dd, dividendYield: dy,
+      divYears: divYears.length, divStreak, vsMarket5: mkt5 != null && ret(60) != null ? (1 + ret(60)) / (1 + mkt5) - 1 : null
+    };
+  }
+  // Real value of 1 invested at listing (or `fromMi`), month by month up to mi.
+  function stockSeries(id, mi, fromMi) {
+    const st = STOCK_INDEX[id];
+    if (!st) return [];
+    const a = Math.max(st.startIndex, fromMi || 0), out = [];
+    for (let k = a; k <= mi; k++) out.push({ m: k, v: stockPrice(id, k) / stockPrice(id, a), mkt: SERIES.tr[k] / SERIES.tr[a] });
+    return out;
+  }
   function listedStocks(s) {
     const mi = s.mi;
     return (STOCKS && STOCKS.list ? STOCKS.list : []).filter((st) => stockAlive(st.id, mi));
@@ -247,6 +289,7 @@
     if (!acc[key]) acc[key] = { u: 0, c: 0 };
     acc[key].u += amount / price;
     acc[key].c += amount;
+    if (key.startsWith('stk:')) { s.everOwned = s.everOwned || {}; s.everOwned[key.slice(4)] = true; }
   }
   // Sell `amount` (or all if amount >= value) of a holding. Returns cash raised after CGT.
   function sell(s, w, key, amount) {
@@ -836,6 +879,43 @@
   }
   function clamp(x) { return Math.max(0, Math.min(100, Math.round(x))); }
 
+  // Stats object for the achievements module (see docs/ACHIEVEMENTS.md).
+  function achievementStats(s) {
+    const vi = versusIndex(s);
+    const holdings = [];
+    const sectors = new Set();
+    let largest = 0, tracker = 0, weightedFee = 0;
+    const inv = invested(s) || 1;
+    for (const w in s.accounts) for (const k in s.accounts[w]) {
+      const v = holdingValue(s, k, s.accounts[w][k]);
+      if (v < 1) continue;
+      holdings.push(k);
+      if (k === 'tracker') tracker += v;
+      if (k.startsWith('stk:')) { const st = STOCK_INDEX[k.slice(4)]; if (st) sectors.add(st.sector); largest = Math.max(largest, v / inv); }
+      else if (k !== 'cash') largest = Math.max(largest, k === 'tracker' ? 0 : v / inv);
+      weightedFee += v * ((ASSETS[k] ? ASSETS[k].fee : 0) + (k !== 'cash' ? s.adviceFee : 0));
+    }
+    const peak = s.history.reduce((a, h) => Math.max(a, h.nw), 0);
+    let maxDd = 0, pk = 0;
+    for (const h of s.history) { pk = Math.max(pk, h.inv); if (pk > 1000) maxDd = Math.min(maxDd, h.inv / pk - 1); }
+    return {
+      mode: s.mode || 'story', year: s.year, age: s.age, netWorth: netWorth(s), peakNetWorth: peak,
+      isaUsedThisYear: s.isaUsed, isaAllowance: UK.isaAllowance,
+      portfolioReturnSinceStart: vi.contributed > 0 ? vi.mine / vi.contributed - 1 : 0,
+      indexReturnSinceStart: vi.contributed > 0 ? vi.twin / vi.contributed - 1 : 0,
+      maxDrawdownHeld: s.stats.panicSells ? 0 : -maxDd,
+      panicSells: s.stats.panicSells, heldCrashes: s.stats.heldCrashes, boughtDips: s.stats.boughtDips,
+      holdingsCount: new Set(holdings).size, sectorsCount: sectors.size,
+      feesPaidTotal: s.stats.feesPaid, avgFeePct: inv > 1 ? weightedFee / inv * 100 : 0, taxPaidTotal: s.stats.taxPaid,
+      debt: s.debt, cash: s.cash, emergencyMonths: s.plan.emergencyMonths,
+      pensionValue: wrapperValue(s, 'sipp'), isaValue: wrapperValue(s, 'isa'), giaValue: wrapperValue(s, 'gia'),
+      hypeBuys: s.stats.hype, scammed: s.stats.scammed, quizRight: s.stats.quizRight, quizTotal: s.stats.quizTotal,
+      lessonsLearned: s.lessons.slice(), lessonsTotal: Object.keys(C.LESSONS).length, milestones: s.milestones,
+      retired: s.retired, givenToCharity: s.stats.given, trackerValue: tracker, largestHoldingPct: largest * 100,
+      trades: s.stats.trades || 0
+    };
+  }
+
   // ---------------------------------------------------------------------------
   // Save / load
   // ---------------------------------------------------------------------------
@@ -874,7 +954,7 @@
     UK, ASSETS, SERIES, START_YEAR, LAST_YEAR, BIRTH_YEAR, MILESTONES,
     newGame, playYear, currentEvent, choose, trade, rebalance, panicSell,
     netWorth, wrapperValue, equityValue, invested, versusIndex, holdingValue, payslip, emergencyTarget, marketStats, chapterFor,
-    listedStocks, stockPrice, stockAlive, STOCK_INDEX, displayName, scorecard, serialise, restore,
+    listedStocks, stockPrice, stockAlive, stockStats, stockSeries, achievementStats, marketTr: (mi) => SERIES.tr[mi], HISTORY_MARKERS: [1974, 1987, 2000, 2008, 2020], STOCK_INDEX, displayName, scorecard, serialise, restore,
     money, pct, monthIndex, months: M.months, api,
     hasStocks: () => !!(STOCKS && STOCKS.list && STOCKS.list.length)
   };

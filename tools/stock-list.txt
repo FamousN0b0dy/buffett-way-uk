@@ -72,13 +72,13 @@ FISV|Ledger Link|Technology|Back-office software for banks.
 ADSK|Blueprint Software|Technology|Design software used by architects and engineers.
 INTU|Taxtime Software|Technology|Tax return and small-business accounts software.
 GOOGL|Searchlight|Technology|A search engine that sells adverts next to the results.
-META|Facebook-style Friends Network|Technology|A social network where your friends are the product's content and you are the audience for adverts.
+META|Faces & Friends Network|Technology|A social network where your friends are the product's content and you are the audience for adverts.
 CRM|Cloudforce|Technology|Sales software rented online rather than installed.
 NOW|Ticketflow|Technology|Software that runs company IT help desks.
-T|Bell Telephone Co.|Telecoms|The old American telephone monopoly, broken up and stitched back together.
+T|Long Distance Telephone Co.|Telecoms|The old American telephone monopoly, broken up and stitched back together.
 VZ|Verity Wireless|Telecoms|Mobile phone networks and home broadband.
 MMM|Sticky Note Industries|Industrials|Tape, sticky notes, sandpaper and 60,000 other products.
-GE|General Electrical Works|Industrials|Light bulbs, jet engines, power stations and a giant finance arm. Once the world's most admired company.
+GE|Lightbulb & Turbine Works|Industrials|Light bulbs, jet engines, power stations and a giant finance arm. Once the world's most admired company.
 HON|Thermostat Industries|Industrials|Aircraft parts, factory controls and thermostats.
 CAT|Yellow Iron Machinery|Industrials|Bulldozers, diggers and mining trucks.
 DE|Green Tractor Co.|Industrials|Farm tractors and combine harvesters.
@@ -99,7 +99,7 @@ FAST|Bolt Bin Supply|Industrials|Fasteners sold from vending machines in custome
 SWK|Hammerhead Tools|Industrials|Hand tools and power drills.
 WHR|Spin Cycle Appliances|Consumer goods|Washing machines and fridges.
 F|Model T Motors|Cars|A famous carmaker with a blue oval badge.
-GM|General Motor Works|Cars|Once the world's biggest carmaker. Went bust in 2009 and came back as a new company.
+GM|Motor City Motors|Cars|Once the world's biggest carmaker. Went bust in 2009 and came back as a new company.
 GT|Blimp Tyres|Cars|Tyres, and a famous airship.
 UNP|Prairie Pacific Railroad|Transport|A freight railway across the American West.
 CSX|Eastern Seaboard Rail|Transport|A freight railway in the eastern United States.
@@ -107,9 +107,9 @@ NSC|Southern Iron Rail|Transport|A freight railway in the American South.
 FDX|Overnight Express|Transport|Overnight parcel delivery by plane.
 UPS|Brown Van Parcels|Transport|Parcel delivery in brown vans.
 LUV|Sunny Skies Airline|Transport|A cheap, cheerful airline that only flies one type of plane.
-DAL|Delta Wing Airlines|Transport|A big, traditional airline.
+DAL|Peach State Airlines|Transport|A big, traditional airline.
 JBHT|Intermodal Haulage|Transport|Lorries that carry containers to and from trains.
-XOM|Standard Oil Giant|Energy|Finds, pumps and refines oil around the world.
+XOM|Tiger Tank Oil|Energy|Finds, pumps and refines oil around the world.
 CVX|Pacific Petroleum|Energy|A huge oil and gas producer.
 COP|Prairie Oil & Gas|Energy|Drills for oil and gas.
 OXY|Desert Oil Co.|Energy|Oil fields in the American south west.
@@ -156,7 +156,7 @@ CB|Fortress Insurance|Banks and insurance|Insures businesses against big risks.
 CINF|Hometown Mutual|Banks and insurance|Insurance sold through local agents.
 AFL|Duck Insurance|Banks and insurance|Cancer insurance, mostly sold in Japan.
 MMC|Broker & Risk Co.|Banks and insurance|Insurance brokers and consultants.
-BEN|Templeton Funds|Banks and insurance|A fund manager selling active funds.
+BEN|Lighthouse Fund Managers|Banks and insurance|A fund manager selling active funds.
 TROW|Patient Growth Funds|Banks and insurance|A fund manager known for long-term active funds.
 V|Blue Card Network|Banks and insurance|The payment network behind most debit and credit cards. Takes a tiny cut of every swipe.
 MA|Twin Circles Payments|Banks and insurance|The second big card payment network.
@@ -186,7 +186,7 @@ RSG|Kerbside Waste Co.|Industrials|Rubbish collection.
 CTAS|Uniform Rentals|Industrials|Rents and cleans work uniforms.
 ROL|Pest Patrol|Industrials|Pest control.
 ULVR.L|Anglo-Dutch Household|UK companies|Soap, tea, ice cream and stock cubes sold all over the world.
-BP.L|British Petroleum Co.|UK companies|A British oil major. Suffered a huge oil spill in 2010.
+BP.L|Green Shield Petroleum|UK companies|A British oil major. Suffered a huge oil spill in 2010.
 SHEL.L|Seashell Oil|UK companies|One of the world's biggest oil and gas companies.
 AZN.L|Cambridge Pharma|UK companies|A British drug company strong in cancer medicines.
 GSK.L|Brentford Pharma|UK companies|A British drug and vaccine maker.
@@ -203,32 +203,32 @@ LLOY.L|Black Horse Bank|UK companies|A British high street bank. Rescued by the 
 BARC.L|Eagle Bank|UK companies|A British high street and investment bank.
 NWG.L|Royal Highland Bank|UK companies|Once briefly the world's biggest bank. Rescued in 2008.
 VOD.L|Ringtone Telecom|UK companies|A mobile network that bought rivals around the world at the top of a bubble.
-BT-A.L|British Telephone Co.|UK companies|Britain's old telephone monopoly.
+BT-A.L|Phonebox Telecom|UK companies|Britain's old telephone monopoly.
 RR.L|Jet Turbine plc|UK companies|Aircraft engines, paid by the hour they fly.
 BA.L|British Defence Systems|UK companies|Warships, fighter jets and submarines.
-NG.L|National Grid plc|UK companies|Runs Britain's electricity and gas networks.
+NG.L|Pylon Networks plc|UK companies|Runs Britain's electricity and gas networks.
 SSE.L|Highland Power|UK companies|Electricity networks and wind farms.
 SVT.L|Midlands Water|UK companies|Water and sewage for the Midlands.
 UU.L|Northwest Water|UK companies|Water and sewage for the North West.
 REL.L|Scholar Data Group|UK companies|Scientific journals and legal data that professionals must have.
 EXPN.L|Credit Score Co.|UK companies|Credit scores for lenders.
 LSEG.L|City Exchange Group|UK companies|Runs a stock exchange and sells financial data.
-PRU.L|Man From the Pru|UK companies|Life insurance in Asia and Africa.
+PRU.L|Doorstep Life Assurance|UK companies|Life insurance in Asia and Africa.
 LGEN.L|Umbrella Life|UK companies|Pensions and life insurance.
-AV.L|Norwich Union Life|UK companies|Insurance and pensions.
+AV.L|Eastern Counties Life|UK companies|Insurance and pensions.
 CPG.L|Catering Compass|UK companies|Runs canteens for offices, schools and hospitals.
 WTB.L|Inn & Hotel Group|UK companies|Budget hotels.
 III.L|Investors in Industry|UK companies|A private equity investor that owns a big discount shop chain.
 SGE.L|Ledger Software|UK companies|Accounting software for small businesses.
-BNZL.L|Bunzl-style Distribution|UK companies|Distributes gloves, packaging and cleaning products.
-SMIN.L|Smiths Engineering|UK companies|Airport scanners and engineering.
+BNZL.L|Gloves & Boxes Distribution|UK companies|Distributes gloves, packaging and cleaning products.
+SMIN.L|Scanner & Seal Engineering|UK companies|Airport scanners and engineering.
 BDEV.L|New Homes Builders|UK companies|Builds houses across Britain.
 PSN.L|Hilltop Homes|UK companies|A British housebuilder.
 LAND.L|Westminster Land|UK companies|Owns London offices and shopping centres.
 WPP.L|Global Adverts plc|UK companies|One of the world's biggest advertising groups.
 ITV.L|Channel Three TV|UK companies|Britain's main commercial TV channel.
 KGF.L|DIY Kingfisher|UK companies|DIY superstores in Britain and France.
-ABF.L|Primark-style Foods|UK companies|Sugar, bread, tea and a cheap clothing chain.
+ABF.L|Sugar, Bread & Bargains plc|UK companies|Sugar, bread, tea and a cheap clothing chain.
 RKT.L|Bleach & Remedies|UK companies|Cleaning products and cold remedies.
 HLN.L|Consumer Health plc|UK companies|Toothpaste and painkillers.
 SPX.L|Steam Valve Engineering|UK companies|Steam systems and pumps for factories.

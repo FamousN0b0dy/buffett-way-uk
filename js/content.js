@@ -16,7 +16,7 @@
       story: [
         'Warren Buffett was born in Omaha, Nebraska, in 1930. As a boy he sold chewing gum and bottles of Coca-Cola door to door, and later delivered thousands of newspapers on several rounds at once.',
         'At 11 he bought his first shares: three shares of Cities Service at $38 each. They fell to $27, and when they crept back to $40 he sold, relieved. Soon after they rose to around $200. He never forgot the lesson.',
-        'He filed his first tax return at 14, claiming his bicycle as a business expense, and was buying farmland with his savings while still at school.'
+        'He filed his first tax return at 13, claiming his bicycle as a business expense, and was buying farmland with his savings while still at school.'
       ],
       lesson: 'Start early, spend less than you earn, and once you buy something good, be patient.',
       guide: 'You are 18 with a little money saved from a Saturday job. That head start is worth more than you think, because compounding needs time more than it needs money.'
