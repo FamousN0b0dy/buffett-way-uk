@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandbox market preview</title>
+<style>
+  body { font: 15px/1.45 system-ui, sans-serif; margin: 0; color: #1d2433; background: #f6f3ec; }
+  header { padding: 12px 20px; background: #1f3a2e; color: #fff; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0 12px 0 0; }
+  button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid #c9b98f; background: #fff8e6; cursor: pointer; }
+  main { display: grid; grid-template-columns: minmax(300px, 480px) 1fr; gap: 16px; padding: 16px 20px; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+  .panel { background: #fff; border-radius: 10px; padding: 12px 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { padding: 4px 6px; text-align: right; border-bottom: 1px solid #eee; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  tr.co { cursor: pointer; } tr.co:hover, tr.sel { background: #fff4d6; }
+  .pass { color: #1b7a3a; } .fail { color: #b3261e; }
+  .muted { color: #6b7280; font-size: 13px; }
+  #events li { margin-bottom: 4px; }
+  svg { width: 100%; height: 160px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sandbox market preview</h1>
+  <span id="date"></span>
+  <span>Index (total return): <b id="idx"></b></span>
+  <button id="month">+1 month</button>
+  <button id="year">+1 year</button>
+  <button id="ten">+10 years</button>
+  <button id="reveal">Reveal hidden traits</button>
+  <button id="new">New market</button>
+</header>
+<main>
+  <section class="panel">
+    <table><thead><tr><th>Company</th><th>Price</th><th>P/E</th><th>Yield</th><th>Score</th></tr></thead><tbody id="list"></tbody></table>
+    <h3>News</h3><ul id="events" class="muted"></ul>
+  </section>
+  <section class="panel" id="detail"><p class="muted">Pick a company.</p></section>
+</main>
+<script src="js/sandbox/market.js"></script>
+<script>
+  // Developer preview of js/sandbox/market.js. The real game screens live elsewhere.
+  var S = window.BuffettSandbox, m, sel = null, reveal = false, news = [];
+  function fmt(x, dp) { return x === null || x === undefined ? '-' : Number(x).toLocaleString('en-GB', { maximumFractionDigits: dp || 0, minimumFractionDigits: dp || 0 }); }
+  function pct(x) { return x === null || x === undefined ? '-' : (x * 100).toFixed(1) + '%'; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fresh() { m = S.createMarket({ seed: Math.floor(Math.random() * 1e9) }); sel = null; news = []; draw(); }
+  function advance(n) { for (var i = 0; i < n; i++) { var o = m.step(); o.events.forEach(function (e) { if (e.type !== 'results') news.unshift(o.date.label + ': ' + e.headline); }); } news = news.slice(0, 12); draw(); }
+  function chart(points) {
+    var p = points.map(function (x) { return x.price; }), max = Math.max.apply(null, p) || 1, n = p.length;
+    var d = p.map(function (v, i) { return (i ? 'L' : 'M') + (i / Math.max(n - 1, 1) * 600).toFixed(1) + ',' + (150 - v / max * 140).toFixed(1); }).join('');
+    return '<svg viewBox="0 0 600 160" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="#1f3a2e" stroke-width="2"/></svg>';
+  }
+  function draw() {
+    document.getElementById('date').textContent = m.date().label;
+    document.getElementById('idx').textContent = fmt(m.index.totalReturnLevel, 1);
+    var econ = m.economy();
+    document.getElementById('list').innerHTML = m.list().map(function (v) {
+      var a = v.status === 'listed' ? S.analyse(v, econ) : null;
+      return '<tr class="co' + (v.id === sel ? ' sel' : '') + '" data-id="' + v.id + '"><td>' + esc(v.name) + ' <span class="muted">' + v.ticker + (v.status !== 'listed' ? ' (bust)' : '') + '</span></td><td>' + fmt(v.price) + 'p</td><td>' + fmt(v.pe, 1) + '</td><td>' + pct(v.dividendYield) + '</td><td>' + (a ? a.buffettScore : '-') + '</td></tr>';
+    }).join('');
+    document.getElementById('events').innerHTML = news.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    if (!sel) return;
+    var v = m.view(sel), a = S.analyse(v, econ), reps = v.reports.slice(-10);
+    var rows = [['Revenue £m', 'revenue', 0], ['Operating margin', 'operatingMargin', 'p'], ['Net income £m', 'netIncome', 0], ['Free cash flow £m', 'freeCashFlow', 0], ['Cash conversion', 'cashConversion', 2], ['EPS p', 'eps', 1], ['Dividend p', 'dps', 1], ['ROE', 'roe', 'p'], ['ROIC', 'roic', 'p'], ['Net debt £m', 'netDebt', 0], ['Interest cover', 'interestCover', 1], ['Acquisitions £m', 'acquisitions', 0], ['Buybacks £m', 'buybacks', 0], ['Shares m', 'sharesOutstanding', 0]];
+    var html = '<h2>' + esc(v.name) + ' <span class="muted">' + v.ticker + ' · ' + esc(v.sectorName) + '</span></h2><p>' + esc(v.description) + '</p>';
+    html += '<p>Price <b>' + fmt(v.price) + 'p</b> · market value £' + fmt(v.marketCap) + 'm · P/E ' + fmt(v.pe, 1) + ' · yield ' + pct(v.dividendYield) + ' · results in ' + v.reportMonth + '</p>';
+    html += chart(v.priceHistory);
+    html += '<h3>Chairman\'s letter</h3>' + v.managementLetter.map(function (l) { return '<p><i>"' + esc(l) + '"</i></p>'; }).join('');
+    html += '<h3>Ten-year record</h3><table><tr><th></th>' + reps.map(function (r) { return '<th>' + r.year + '</th>'; }).join('') + '</tr>' + rows.map(function (row) {
+      return '<tr><td>' + row[0] + '</td>' + reps.map(function (r) { return '<td>' + (row[2] === 'p' ? pct(r[row[1]]) : fmt(r[row[1]], row[2])) + '</td>'; }).join('') + '</tr>';
+    }).join('') + '</table>';
+    html += '<h3>Buffett checklist · quality ' + a.qualityScore + ' · value ' + a.valueScore + ' · overall ' + a.buffettScore + '</h3><ul>' + a.checks.map(function (c) { return '<li class="' + (c.pass ? 'pass' : 'fail') + '">' + (c.pass ? '✓ ' : '✗ ') + esc(c.label) + ' <span class="muted">' + esc(c.explain) + '</span></li>'; }).join('') + '</ul>';
+    if (reveal) { var e = m.explain(sel); html += '<h3>Hidden truth</h3><pre>' + esc(JSON.stringify({ hidden: e.hidden, returnBreakdown: e.returnBreakdown, lessons: e.lessons, events: e.events.map(function (x) { return x.year + ' ' + x.text; }) }, null, 2)) + '</pre>'; }
+    document.getElementById('detail').innerHTML = html;
+  }
+  document.getElementById('list').addEventListener('click', function (ev) { var tr = ev.target.closest('tr'); if (tr) { sel = tr.getAttribute('data-id'); draw(); } });
+  document.getElementById('month').onclick = function () { advance(1); };
+  document.getElementById('year').onclick = function () { advance(12); };
+  document.getElementById('ten').onclick = function () { advance(120); };
+  document.getElementById('reveal').onclick = function () { reveal = !reveal; draw(); };
+  document.getElementById('new').onclick = fresh;
+  fresh();
+</script>
+</body>
+</html>
